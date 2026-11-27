@@ -2,12 +2,10 @@ package com.onix322.app.vehicle.resource.model.impl.mapper;
 
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
+import com.onix322.app.vehicle.resource.model.impl.VehicleMotorized;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanSummaryDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanUpdateDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
-import com.onix322.mapping.MapStructConfig;
+import com.onix322.app.vehicle.resource.model.impl.dto.*;
+import com.onix322.mapping.MapperConfig;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
@@ -18,10 +16,12 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 
 import java.util.List;
 
-@Mapper(config = MapStructConfig.class)
+@Mapper(config = MapperConfig.class)
 public interface VehicleMapper {
 
     VehicleMotorizedDto toVehicleMotorizedDto(Van van);
+
+    VehicleMotorized toVehicleMotorized(VehicleDto vehicleDto);
 
     @Mapping(target = "ownershipType", source = "details.ownType")
     @Mapping(target = "totalMileage", source = "details.totalMileage")
@@ -63,6 +63,7 @@ public interface VehicleMapper {
         }
         return ImageProfileDto.builder()
                 .id(images.getFirst().getId())
+                .path(images.getFirst().getPath())
                 .build();
     }
 }

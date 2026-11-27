@@ -18,12 +18,6 @@ import java.util.UUID;
 @Table(name = "report")
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-@DiscriminatorColumn(name = "report_type")
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = ReportInspection.class, name = "inspection_report"),
-        @JsonSubTypes.Type(value = DamageReport.class, name = "damage_report"),
-})
 public abstract class ReportAbstract implements Report {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

@@ -21,10 +21,6 @@ import java.util.UUID;
 @Table(name = "vehicle")
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = Van.class, name = "van"),
-})
 public abstract class VehicleAbstract implements Vehicle {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
