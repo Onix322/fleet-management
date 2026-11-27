@@ -2,24 +2,21 @@ package com.onix322.app.report.resource.model.impl.mapper;
 
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
 import com.onix322.app.report.resource.model.impl.dto.ReportDto;
-import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
-import jakarta.inject.Inject;
+import com.onix322.app.vehicle.resource.model.impl.dao.Van;
+import com.onix322.app.vehicle.resource.model.impl.dto.VehicleDto;
+import com.onix322.mapping.MapStructConfig;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
-public class ReportMapper {
+@Mapper(config = MapStructConfig.class)
+public interface ReportMapper {
 
-    private final VehicleMapper vehicleMapper;
+    ReportDto toReportDto(ReportInspection report);
 
-    @Inject
-    public ReportMapper(VehicleMapper vehicleMapper) {
-        this.vehicleMapper = vehicleMapper;
-    }
+    @Mapping(target = "vehicle", source = "vehicle", qualifiedByName = "vehicleToVan")
+    ReportInspection toReportInspection(ReportDto reportDto);
 
-    public ReportDto toReportDto(ReportInspection report) {
-
-        return ReportDto.builder()
-                .details(report.getDetails())
-                .images(report.getImages())
-                .vehicle(vehicleMapper.toVehicleDto(report.getVehicle()))
-                .build();
-    }
+    @Named("vehicleToVan")
+    Van vehicleToVan(VehicleDto vehicleDto);
 }

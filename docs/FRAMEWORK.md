@@ -17,6 +17,7 @@ The framework is a set of Maven modules that provide technical capabilities to t
 | Module | Role |
 | --- | --- |
 | `config` | Loads and exposes application properties |
+| `mapping` | Shared MapStruct configuration and the base Guice module for mapper bindings |
 | `persistence` | `Database` / `ORM` contracts, generic `BaseRepository`, PostgreSQL and Hibernate default implementations, request-scoped session filter |
 | `server` | Embedded Tomcat, Jersey servlet, Guice/HK2 bridges |
 | `launcher` | Composition root and application entry point |
@@ -41,6 +42,7 @@ The framework is intentionally stable. Business features, REST resources, and en
 graph TD
     subgraph Framework["Framework layer"]
         Config[config]
+        Mapping[mapping]
         Persistence[persistence]
         Server[server]
         Launcher[launcher]
@@ -62,6 +64,7 @@ graph TD
     App --> Server
     App --> Initializer
     App --> Config
+    App --> Mapping
 
     Initializer --> Persistence
     Persistence --> Config
@@ -71,12 +74,13 @@ graph TD
 | Module | Depends on | Responsibility |
 | --- | --- | --- |
 | `config` | — | Property loading and typed access |
+| `mapping` | — | Shared `@MapperConfig` and the `MappingModule` base used to bind MapStruct mappers |
 | `persistence` | `config` | PostgreSQL, Hibernate, transactions, entity registration, request-scoped session |
 | `server` | `config` | Embedded Tomcat, Jersey, Guice/HK2 bridges |
 | `launcher` | `config`, `persistence`, `server`, `initializer`, `app` | Application composition root and `main` |
 | `initializer` | `persistence` | Generic entity and repository registration |
 | `http-exceptions` | — | HTTP/WebDAV error exceptions and JAX-RS `ExceptionMapper` |
-| `app` | `config`, `persistence`, `server`, `initializer` | Application layer (see [APPLICATION.md](APPLICATION.md)) |
+| `app` | `config`, `persistence`, `server`, `initializer`, `mapping` | Application layer (see [APPLICATION.md](APPLICATION.md)) |
 
 The parent POM (`com.onix322:fleet:1.0-SNAPSHOT`, packaging `pom`) declares the shared dependency versions and the Java 21 compiler configuration.
 

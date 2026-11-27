@@ -10,12 +10,14 @@ import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.util.OperationalStatus;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.BatchSize;
 
 import java.util.List;
 import java.util.UUID;
 
 @Data
+@NoArgsConstructor
 @Table(name = "vehicle")
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)

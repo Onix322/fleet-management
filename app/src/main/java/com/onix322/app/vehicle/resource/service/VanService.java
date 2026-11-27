@@ -29,7 +29,7 @@ public class VanService extends VehicleService<Van> {
         if (vanDto == null) {
             throw new BadRequestException("VanDto cannot be null");
         }
-        Van mappedVan = vanMapper.toVan(vanDto);
+        Van mappedVan = vanMapper.toNewVan(vanDto);
         Van createdVan = super.create(mappedVan);
         return vanMapper.toVehicleMotorizedDto(createdVan);
     }
@@ -39,9 +39,9 @@ public class VanService extends VehicleService<Van> {
             throw new BadRequestException("VanDto must not be null and must have an id");
         }
         Van van = super.getById(id);
-        Van updateVan = vanMapper.updateVan(vanDto, van);
-        Van updatedVanDto = super.update(id, updateVan);
-        return vanMapper.toVehicleMotorizedDto(updatedVanDto);
+        vanMapper.updateVan(vanDto, van);
+        Van updatedVan = super.update(id, van);
+        return vanMapper.toVehicleMotorizedDto(updatedVan);
     }
 
     public List<VanSummaryDto> getAllVans() {

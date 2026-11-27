@@ -12,11 +12,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 public class VanSummaryDto {
-    UUID id;
-    String licensePlate;
-    String vin;
-    OwnershipType ownershipType;
-    Long totalMileage;
-    OperationalStatus operationalStatus;
-    ImageProfileDto imageProfileDto;
+    private UUID id;
+    private String licensePlate;
+    private String vin;
+    private OwnershipType ownershipType;
+    private Long totalMileage;
+    private OperationalStatus operationalStatus;
+    private ImageProfileDto imageProfileDto;
 }

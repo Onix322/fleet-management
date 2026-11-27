@@ -5,8 +5,8 @@ import lombok.*;
 import java.util.UUID;
 
 @Builder
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 public class ImageProfileDto {
     private UUID id;

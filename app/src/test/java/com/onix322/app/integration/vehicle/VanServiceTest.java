@@ -58,7 +58,7 @@ public class VanServiceTest {
         createdVan.setDetails(vehicleDetails);
 
         // WHEN
-        when(vanMapper.toVan(givenAddDto)).thenReturn(mappedVan);
+        when(vanMapper.toNewVan(givenAddDto)).thenReturn(mappedVan);
         when(vanRepository.save(mappedVan)).thenReturn(createdVan);
         when(vanMapper.toVehicleMotorizedDto(createdVan)).thenReturn(expectedReturnDto);
 
@@ -67,13 +67,13 @@ public class VanServiceTest {
         assertEquals(expectedReturnDto, result);
         verify(vanRepository).save(mappedVan);
         verify(vanMapper).toVehicleMotorizedDto(createdVan);
-        verify(vanMapper).toVan(givenAddDto);
+        verify(vanMapper).toNewVan(givenAddDto);
     }
 
     @Test
     public void testCreateWhenThrowsException() {
         assertThrows(BadRequestException.class, () -> vanService.create((VanAddDto) null));
-        verify(vanMapper, never()).toVan((VanAddDto) null);
+        verify(vanMapper, never()).toNewVan((VanAddDto) null);
         verify(vanRepository, never()).save((Van) null);
         verify(vanMapper, never()).toVehicleMotorizedDto((Van) null);
     }
@@ -87,7 +87,6 @@ public class VanServiceTest {
 
         // WHEN
         when(vanRepository.find(givenVan.getId())).thenReturn(foundVan);
-        when(vanMapper.updateVan(givenVan, foundVan.get())).thenReturn(foundVan.get());
         when(vanRepository.save(foundVan.get())).thenReturn(foundVan.get());
         when(vanMapper.toVehicleMotorizedDto(foundVan.get())).thenReturn(expected);
 
