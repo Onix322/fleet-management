@@ -1,7 +1,5 @@
 package com.onix322.app.vehicle.resource.model.impl.mapper;
 
-import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
-import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.vehicle.resource.model.impl.VehicleMotorized;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.*;
@@ -11,10 +9,7 @@ import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import org.mapstruct.Named;
 import org.mapstruct.NullValuePropertyMappingStrategy;
-
-import java.util.List;
 
 @Mapper(config = MapperConfig.class)
 public interface VehicleMapper {
@@ -25,8 +20,7 @@ public interface VehicleMapper {
 
     @Mapping(target = "ownershipType", source = "details.ownType")
     @Mapping(target = "totalMileage", source = "details.totalMileage")
-    @Mapping(target = "imageProfileDto", source = "images", qualifiedByName = "firstImage")
-    VanSummaryDto toVanSummaryDto(Van van);
+    VanGetAllDto toVanSummaryDto(Van van);
 
     Van toVan(VanAddDto vanDto);
 
@@ -46,6 +40,10 @@ public interface VehicleMapper {
         return van;
     }
 
+    @Mapping(target = "profileImages", source = "images")
+    @Mapping(target = "status", source = "operationalStatus")
+    VanPageDto toVanPageDto(Van van);
+
     @AfterMapping
     default void linkChildren(@MappingTarget Van van) {
         if (van.getDetails() != null) {
@@ -56,14 +54,4 @@ public interface VehicleMapper {
         }
     }
 
-    @Named("firstImage")
-    default ImageProfileDto firstImage(List<ImageProfile> images) {
-        if (images == null || images.isEmpty()) {
-            return null;
-        }
-        return ImageProfileDto.builder()
-                .id(images.getFirst().getId())
-                .path(images.getFirst().getPath())
-                .build();
-    }
 }

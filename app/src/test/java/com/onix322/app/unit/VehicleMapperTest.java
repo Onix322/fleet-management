@@ -6,7 +6,7 @@ import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanSummaryDto;
+import com.onix322.app.vehicle.resource.model.impl.dto.VanGetAllDto;
 import com.onix322.app.vehicle.resource.model.impl.dto.VanUpdateDto;
 import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
 import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
@@ -156,7 +156,7 @@ public class VehicleMapperTest {
         given.setDetails(details);
         given.setImages(List.of(first, second));
 
-        VanSummaryDto result = vehicleMapper.toVanSummaryDto(given);
+        VanGetAllDto result = vehicleMapper.toVanSummaryDto(given);
 
         assertNotNull(result);
         assertEquals(given.getId(), result.getId());
@@ -165,8 +165,6 @@ public class VehicleMapperTest {
         assertEquals(OwnershipType.RENTED, result.getOwnershipType());
         assertEquals(1234L, result.getTotalMileage());
         assertEquals(OperationalStatus.ACTIVE, result.getOperationalStatus());
-        assertNotNull(result.getImageProfileDto());
-        assertEquals(first.getId(), result.getImageProfileDto().getId());
     }
 
     @Test
@@ -174,12 +172,11 @@ public class VehicleMapperTest {
         Van given = new Van();
         given.setLicensePlate("PLATE");
 
-        VanSummaryDto result = vehicleMapper.toVanSummaryDto(given);
+        VanGetAllDto result = vehicleMapper.toVanSummaryDto(given);
 
         assertNotNull(result);
         assertEquals("PLATE", result.getLicensePlate());
         assertNull(result.getOwnershipType());
         assertNull(result.getTotalMileage());
-        assertNull(result.getImageProfileDto());
     }
 }

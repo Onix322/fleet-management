@@ -43,8 +43,8 @@ public class VanController {
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getById(@PathParam("id") UUID id) {
-        return Response.ok(vanService.getById(id))
+    public Response getVanPage(@PathParam("id") UUID id) {
+        return Response.ok(vanService.getVanPage(id))
                 .build();
     }
 
