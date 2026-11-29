@@ -1,33 +1,68 @@
 package com.onix322.app.image.resource.service;
 
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileCreateDto;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileUpdateDto;
+import com.onix322.app.image.resource.model.impl.mapper.ImageProfileMapper;
 import com.onix322.app.image.resource.repository.ImageRepository;
 import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
+import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.service.VehicleService;
+import com.onix322.http.exception.client.BadRequestException;
+import com.onix322.http.exception.client.NotFoundException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
+
+import java.util.List;
+import java.util.UUID;
 
 @Singleton
 public class ImageProfileService extends ImageService<ImageProfile> {
 
     private final VehicleService<VehicleAbstract> vehicleService;
+    private final ImageProfileMapper mapper;
 
     @Inject
-    public ImageProfileService(ImageRepository<ImageProfile> imageRepository, VehicleService<VehicleAbstract> vehicleService) {
+    public ImageProfileService(ImageRepository<ImageProfile> imageRepository,
+                               VehicleService<VehicleAbstract> vehicleService,
+                               ImageProfileMapper mapper) {
         super(imageRepository);
         this.vehicleService = vehicleService;
+        this.mapper = mapper;
     }
 
-    public ImageProfile create(ImageProfile imageProfile) {
-        if (imageProfile.getVehicle() == null) {
-            throw new IllegalArgumentException("Vehicle cannot be null");
+    public ImageProfileDto create(ImageProfileCreateDto dto) {
+        if (dto == null) {
+            throw new BadRequestException("Image profile cannot be null");
         }
-        if (imageProfile.getVehicle().getId() == null) {
-            throw new IllegalArgumentException("Vehicle id cannot be null");
+        if (dto.getVehicleId() == null) {
+            throw new BadRequestException("Vehicle id is required");
         }
-        if (!vehicleService.exists(imageProfile.getVehicle().getId())) {
-            throw new IllegalArgumentException("Vehicle does not exist");
+        if (!vehicleService.exists(dto.getVehicleId())) {
+            throw new NotFoundException("Vehicle does not exist");
         }
-        return super.create(imageProfile);
+        ImageProfile image = mapper.toEntity(dto);
+        Van vehicle = new Van();
+        vehicle.setId(dto.getVehicleId());
+        image.setVehicle(vehicle);
+        return mapper.toDto(super.create(image));
+    }
+
+    public ImageProfileDto update(UUID id, ImageProfileUpdateDto dto) {
+        if (id == null || dto == null) {
+            throw new BadRequestException("Image id and body are required");
+        }
+        ImageProfile image = super.getById(id);
+        mapper.updateEntity(dto, image);
+        return mapper.toDto(super.update(id, image));
+    }
+
+    public ImageProfileDto getProfileById(UUID id) {
+        return mapper.toDto(super.getById(id));
+    }
+
+    public List<ImageProfileDto> getAllProfiles() {
+        return super.getAll().stream().map(mapper::toDto).toList();
     }
 }

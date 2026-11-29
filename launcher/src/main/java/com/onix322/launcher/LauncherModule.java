@@ -1,6 +1,7 @@
 package com.onix322.launcher;
 
 import com.google.inject.AbstractModule;
+import com.onix322.app.guice.AppMappingModule;
 import com.onix322.app.guice.AppModule;
 import com.onix322.config.guice.ConfigModule;
 import com.onix322.http.exception.guice.HttpExceptionModule;
@@ -17,6 +18,7 @@ public class LauncherModule extends AbstractModule {
         install(new PersistenceModule());
         install(new HttpExceptionModule());
         install(new AppModule());
+        install(new AppMappingModule());
     }
 
     public static void main(String[] args) {

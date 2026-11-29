@@ -9,8 +9,8 @@ import java.sql.Date;
 import java.util.List;
 import java.util.UUID;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
 @Getter
 public class VehicleMotorizedDto {

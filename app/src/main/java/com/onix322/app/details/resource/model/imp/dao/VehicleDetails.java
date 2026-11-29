@@ -7,6 +7,7 @@ import com.onix322.app.vehicle.util.OwnershipType;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 import java.sql.Date;
 
@@ -14,6 +15,7 @@ import java.sql.Date;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
+@NoArgsConstructor
 public class VehicleDetails extends DetailsAbstract {
 
     @Column(name = "brand", nullable = false)
@@ -32,8 +34,8 @@ public class VehicleDetails extends DetailsAbstract {
     @Column(name = "registration_date")
     private Date registrationDate;
 
-    @Column(name = "total_milage")
-    private Long totalMilage;
+    @Column(name = "total_mileage")
+    private Long totalMileage;
 
     @OneToOne(optional = false)
     @JoinColumn(name = "vehicle_id", referencedColumnName = "id", nullable = false)

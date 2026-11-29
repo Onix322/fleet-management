@@ -3,15 +3,14 @@ package com.onix322.app.vehicle.resource.model.impl;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import lombok.*;
 
 import java.sql.Date;
 
 @EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
+@NoArgsConstructor
 @ToString(callSuper = true)
 public class VehicleMotorized extends VehicleAbstract {
 

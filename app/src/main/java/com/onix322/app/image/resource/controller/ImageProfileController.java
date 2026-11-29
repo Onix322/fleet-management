@@ -1,6 +1,7 @@
 package com.onix322.app.image.resource.controller;
 
-import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileCreateDto;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileUpdateDto;
 import com.onix322.app.image.resource.service.ImageProfileService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -23,7 +24,7 @@ public class ImageProfileController {
     @Path("/create")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response create(ImageProfile imageProfile) {
+    public Response create(ImageProfileCreateDto imageProfile) {
         return Response.status(Response.Status.CREATED)
                 .entity(service.create(imageProfile))
                 .build();
@@ -33,10 +34,8 @@ public class ImageProfileController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response update(@PathParam("id") UUID id, ImageProfile imageProfileController) {
-        return Response.status(Response.Status.CREATED)
-                .entity(service.update(id, imageProfileController))
-                .build();
+    public Response update(@PathParam("id") UUID id, ImageProfileUpdateDto imageProfile) {
+        return Response.ok(service.update(id, imageProfile)).build();
     }
 
     @DELETE
@@ -52,15 +51,13 @@ public class ImageProfileController {
     @Path("/all")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAll() {
-        return Response.ok(service.getAll()).build();
+        return Response.ok(service.getAllProfiles()).build();
     }
 
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getById(@PathParam("id") UUID id) {
-        return Response.status(Response.Status.OK)
-                .entity(service.getById(id))
-                .build();
+        return Response.ok(service.getProfileById(id)).build();
     }
 }

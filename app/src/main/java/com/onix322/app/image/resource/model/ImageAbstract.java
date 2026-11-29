@@ -16,12 +16,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "image")
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = ImageProfile.class, name = "image_profile"),
-        @JsonSubTypes.Type(value = ImageDamage.class, name = "image_damage"),
-        @JsonSubTypes.Type(value = ImageReport.class, name = "image_report"),
-})
 public class ImageAbstract implements Image {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

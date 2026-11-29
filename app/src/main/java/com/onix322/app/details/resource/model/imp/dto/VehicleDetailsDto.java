@@ -15,4 +15,5 @@ public class VehicleDetailsDto {
     private Date constructionYear;
     private OwnershipType ownType;
     private Date registrationDate;
+    private Long totalMileage;
 }

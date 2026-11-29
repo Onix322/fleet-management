@@ -2,8 +2,9 @@ package com.onix322.app.integration.raport;
 
 import com.onix322.app.report.resource.controller.InspectionReportController;
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
+import com.onix322.app.report.resource.model.impl.dto.ReportAddDto;
+import com.onix322.app.report.resource.model.impl.dto.ReportSummaryDto;
 import com.onix322.app.report.resource.service.InspectionReportService;
-import com.onix322.app.report.resource.service.ReportService;
 import com.onix322.http.exception.client.NotFoundException;
 import com.onix322.http.exception.server.InternalServerErrorException;
 import jakarta.ws.rs.BadRequestException;
@@ -22,7 +23,6 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
-import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ReportControllerTest {
@@ -41,21 +41,22 @@ public class ReportControllerTest {
     @MethodSource("createScenarios")
     public void testCreateMethod(Response.Status expectedStatus, Exception thrown) {
         // Given
-        ReportInspection reportInspection = new ReportInspection();
+        ReportAddDto given = new ReportAddDto();
+        ReportSummaryDto expected = new ReportSummaryDto();
 
         if (thrown != null) {
-            when(this.reportService.create(reportInspection)).thenThrow(thrown);
-            assertThrows(Exception.class, () -> this.reportController.create(reportInspection));
+            when(this.reportService.create(given)).thenThrow(thrown);
+            assertThrows(Exception.class, () -> this.reportController.create(given));
             return;
         }
 
         // When
-        when(this.reportService.create(reportInspection)).thenReturn(reportInspection);
-        Response response = this.reportController.create(reportInspection);
+        when(this.reportService.create(given)).thenReturn(expected);
+        Response response = this.reportController.create(given);
         // Then
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
         assertNotNull(response.getEntity());
-        assertEquals(reportInspection, response.getEntity());
+        assertEquals(expected, response.getEntity());
 
     }
 

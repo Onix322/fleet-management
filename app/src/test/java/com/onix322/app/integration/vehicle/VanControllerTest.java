@@ -3,6 +3,7 @@ package com.onix322.app.integration.vehicle;
 import com.onix322.app.vehicle.resource.controller.VanController;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
+import com.onix322.app.vehicle.resource.model.impl.dto.VanPageDto;
 import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
 import com.onix322.app.vehicle.resource.service.VanService;
 import com.onix322.http.exception.client.BadRequestException;
@@ -74,23 +75,23 @@ public class VanControllerTest {
 
     @ParameterizedTest
     @MethodSource("getByIdScenarios")
-    public void testGetById(Response.Status expectedStatus, Exception thrown) {
+    public void testGetVanPage(Response.Status expectedStatus, Exception thrown) {
         UUID id = UUID.randomUUID();
 
         if (thrown != null) {
-            when(this.vanService.getById(id)).thenThrow(thrown);
-            assertThrows(thrown.getClass(), () -> this.vanController.getById(id));
+            when(this.vanService.getVanPage(id)).thenThrow(thrown);
+            assertThrows(thrown.getClass(), () -> this.vanController.getVanPage(id));
             return;
         }
 
-        Van expected = new Van();
+        VanPageDto expected = new VanPageDto();
         expected.setId(id);
-        when(this.vanService.getById(id)).thenReturn(expected);
+        when(this.vanService.getVanPage(id)).thenReturn(expected);
 
-        Response response = this.vanController.getById(id);
+        Response response = this.vanController.getVanPage(id);
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
 
-        assertInstanceOf(Van.class, response.getEntity());
+        assertInstanceOf(VanPageDto.class, response.getEntity());
         assertSame(expected, response.getEntity());
     }
 
@@ -126,6 +127,7 @@ public class VanControllerTest {
     static Stream<Arguments> getByIdScenarios() {
         return Stream.of(
                 Arguments.of(Response.Status.OK, (Exception) null),
+                Arguments.of(Response.Status.BAD_REQUEST, new BadRequestException("Invalid vehicle data")),
                 Arguments.of(Response.Status.NOT_FOUND, new NotFoundException("Vehicle not found")),
                 Arguments.of(Response.Status.INTERNAL_SERVER_ERROR, new InternalServerErrorException("Unexpected database error"))
         );

@@ -1,9 +1,8 @@
 package com.onix322.app.report.resource.controller;
 
-import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
+import com.onix322.app.report.resource.model.impl.dto.ReportAddDto;
+import com.onix322.app.report.resource.model.impl.dto.ReportUpdateDto;
 import com.onix322.app.report.resource.service.InspectionReportService;
-import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
-import com.onix322.app.report.resource.service.ReportService;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.*;
@@ -24,7 +23,7 @@ public class InspectionReportController {
     @Path("/create")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response create(ReportInspection report) {
+    public Response create(ReportAddDto report) {
         return Response.status(Response.Status.CREATED)
                 .entity(inspectionReportService.create(report))
                 .build();
@@ -50,7 +49,7 @@ public class InspectionReportController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response update(@PathParam("id") UUID id, ReportInspection report) {
+    public Response update(@PathParam("id") UUID id, ReportUpdateDto report) {
 
         return Response.status(Response.Status.OK)
                 .entity(inspectionReportService.update(id, report))

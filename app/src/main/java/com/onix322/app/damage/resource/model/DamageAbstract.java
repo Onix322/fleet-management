@@ -15,13 +15,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "damages")
 @Data
-@DiscriminatorColumn(name = "damage_type")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = VehicleDamage.class, name = "vehicle_damage"),
-})
 public class DamageAbstract implements Damage {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

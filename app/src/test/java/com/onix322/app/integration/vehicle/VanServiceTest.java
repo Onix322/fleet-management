@@ -3,10 +3,7 @@ package com.onix322.app.integration.vehicle;
 import com.onix322.app.details.resource.model.imp.dao.VehicleDetails;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanSummaryDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanUpdateDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
+import com.onix322.app.vehicle.resource.model.impl.dto.*;
 import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
 import com.onix322.app.vehicle.resource.repository.VehicleRepository;
 import com.onix322.app.vehicle.resource.service.VanService;
@@ -58,7 +55,7 @@ public class VanServiceTest {
         createdVan.setDetails(vehicleDetails);
 
         // WHEN
-        when(vanMapper.toVan(givenAddDto)).thenReturn(mappedVan);
+        when(vanMapper.toNewVan(givenAddDto)).thenReturn(mappedVan);
         when(vanRepository.save(mappedVan)).thenReturn(createdVan);
         when(vanMapper.toVehicleMotorizedDto(createdVan)).thenReturn(expectedReturnDto);
 
@@ -67,13 +64,13 @@ public class VanServiceTest {
         assertEquals(expectedReturnDto, result);
         verify(vanRepository).save(mappedVan);
         verify(vanMapper).toVehicleMotorizedDto(createdVan);
-        verify(vanMapper).toVan(givenAddDto);
+        verify(vanMapper).toNewVan(givenAddDto);
     }
 
     @Test
     public void testCreateWhenThrowsException() {
         assertThrows(BadRequestException.class, () -> vanService.create((VanAddDto) null));
-        verify(vanMapper, never()).toVan((VanAddDto) null);
+        verify(vanMapper, never()).toNewVan((VanAddDto) null);
         verify(vanRepository, never()).save((Van) null);
         verify(vanMapper, never()).toVehicleMotorizedDto((Van) null);
     }
@@ -87,7 +84,6 @@ public class VanServiceTest {
 
         // WHEN
         when(vanRepository.find(givenVan.getId())).thenReturn(foundVan);
-        when(vanMapper.updateVan(givenVan, foundVan.get())).thenReturn(foundVan.get());
         when(vanRepository.save(foundVan.get())).thenReturn(foundVan.get());
         when(vanMapper.toVehicleMotorizedDto(foundVan.get())).thenReturn(expected);
 
@@ -114,14 +110,14 @@ public class VanServiceTest {
         Van givenVan = new Van();
         List<Van> givenListVan = List.of(givenVan);
 
-        VanSummaryDto expectedVanSummaryDto = new VanSummaryDto();
-        List<VanSummaryDto> expectedList = List.of(expectedVanSummaryDto);
+        VanGetAllDto expectedVanGetAllDto = new VanGetAllDto();
+        List<VanGetAllDto> expectedList = List.of(expectedVanGetAllDto);
 
         when(vanRepository.findAll()).thenReturn(givenListVan);
-        when(vanMapper.toVanSummaryDto(givenVan)).thenReturn(expectedVanSummaryDto);
+        when(vanMapper.toVanSummaryDto(givenVan)).thenReturn(expectedVanGetAllDto);
 
         // WHEN
-        List<VanSummaryDto> result = vanService.getAllVans();
+        List<VanGetAllDto> result = vanService.getAllVans();
         assertEquals(expectedList, result);
         verify(vanRepository).findAll();
         verify(vanMapper, atLeastOnce()).toVanSummaryDto(givenVan);

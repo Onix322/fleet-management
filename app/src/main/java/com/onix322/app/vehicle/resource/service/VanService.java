@@ -1,10 +1,7 @@
 package com.onix322.app.vehicle.resource.service;
 
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanSummaryDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanUpdateDto;
-import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
+import com.onix322.app.vehicle.resource.model.impl.dto.*;
 import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
 import com.onix322.app.vehicle.resource.repository.VehicleRepository;
 import com.onix322.http.exception.client.BadRequestException;
@@ -29,7 +26,7 @@ public class VanService extends VehicleService<Van> {
         if (vanDto == null) {
             throw new BadRequestException("VanDto cannot be null");
         }
-        Van mappedVan = vanMapper.toVan(vanDto);
+        Van mappedVan = vanMapper.toNewVan(vanDto);
         Van createdVan = super.create(mappedVan);
         return vanMapper.toVehicleMotorizedDto(createdVan);
     }
@@ -39,15 +36,23 @@ public class VanService extends VehicleService<Van> {
             throw new BadRequestException("VanDto must not be null and must have an id");
         }
         Van van = super.getById(id);
-        Van updateVan = vanMapper.updateVan(vanDto, van);
-        Van updatedVanDto = super.update(id, updateVan);
-        return vanMapper.toVehicleMotorizedDto(updatedVanDto);
+        vanMapper.updateVan(vanDto, van);
+        Van updatedVan = super.update(id, van);
+        return vanMapper.toVehicleMotorizedDto(updatedVan);
     }
 
-    public List<VanSummaryDto> getAllVans() {
+    public List<VanGetAllDto> getAllVans() {
         return super.getAll()
                 .stream()
                 .map(vanMapper::toVanSummaryDto)
                 .toList();
+    }
+
+    public VanPageDto getVanPage(UUID id) {
+        if (id == null) {
+            throw new BadRequestException("Id cannot be null");
+        }
+        Van van = super.getById(id);
+        return vanMapper.toVanPageDto(van);
     }
 }
