@@ -1,10 +1,13 @@
 package com.onix322.app.image.resource.controller;
 
+import com.onix322.app.image.resource.model.impl.dto.ImageGetRawDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileCreateDto;
+import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileUpdateDto;
 import com.onix322.app.image.resource.service.ImageProfileService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -59,5 +62,24 @@ public class ImageProfileController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getById(@PathParam("id") UUID id) {
         return Response.ok(service.getProfileById(id)).build();
+    }
+
+    @GET
+    @Path("/raw/{id}")
+    @Produces({"image/jpeg", "image/png", "image/webp", "image/gif",
+            MediaType.APPLICATION_OCTET_STREAM})
+    public Response getRawImage(@PathParam("id") UUID id) {
+        ImageGetRawDto imageProfile = service.getRawImage(id);
+        if (imageProfile.getData() == null) {
+            throw new NotFoundException("Image data not available");
+        }
+        String originalName = imageProfile.getName() == null
+                ? id.toString()
+                : imageProfile.getName();
+        String fileName = originalName.replaceAll("[^A-Za-z0-9._-]", "_");
+        return Response.ok(imageProfile.getData(), imageProfile.getContentType())
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\"" + fileName + "\"")
+                .build();
     }
 }

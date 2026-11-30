@@ -1,8 +1,10 @@
 package com.onix322.app.image.resource.model.impl.dto;
 
+import com.onix322.app.image.util.InspectionPerimeter;
 import lombok.*;
 
 import java.net.URI;
+import java.nio.file.Files;
 import java.util.UUID;
 
 @Builder
@@ -12,4 +14,6 @@ import java.util.UUID;
 public class ImageProfileDto {
     private UUID id;
     private URI path;
+    private String name;
+    private InspectionPerimeter inspectionPerimeter;
 }

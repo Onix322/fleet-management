@@ -2,6 +2,7 @@ package com.onix322.app.vehicle.resource.model.impl.dto;
 
 import com.onix322.app.details.resource.model.imp.dto.VehicleDetailsDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
+import com.onix322.app.image.resource.model.impl.dto.ImageSummaryDto;
 import com.onix322.app.vehicle.util.OperationalStatus;
 import lombok.*;
 
@@ -20,5 +21,5 @@ public class VehicleMotorizedDto {
     private String licensePlate;
     private VehicleDetailsDto details;
     private OperationalStatus operationalStatus;
-    private List<ImageProfileDto> images;
+    private List<ImageSummaryDto> images;
 }

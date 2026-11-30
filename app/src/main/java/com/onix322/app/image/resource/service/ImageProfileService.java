@@ -1,9 +1,7 @@
 package com.onix322.app.image.resource.service;
 
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
-import com.onix322.app.image.resource.model.impl.dto.ImageProfileCreateDto;
-import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
-import com.onix322.app.image.resource.model.impl.dto.ImageProfileUpdateDto;
+import com.onix322.app.image.resource.model.impl.dto.*;
 import com.onix322.app.image.resource.model.impl.mapper.ImageProfileMapper;
 import com.onix322.app.image.resource.repository.ImageRepository;
 import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
@@ -11,9 +9,12 @@ import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.service.VehicleService;
 import com.onix322.http.exception.client.BadRequestException;
 import com.onix322.http.exception.client.NotFoundException;
+import com.onix322.http.exception.server.InternalServerErrorException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.UUID;
 
@@ -32,7 +33,7 @@ public class ImageProfileService extends ImageService<ImageProfile> {
         this.mapper = mapper;
     }
 
-    public ImageProfileDto create(ImageProfileCreateDto dto) {
+    public ImageSummaryDto create(ImageProfileCreateDto dto) {
         if (dto == null) {
             throw new BadRequestException("Image profile cannot be null");
         }
@@ -49,7 +50,7 @@ public class ImageProfileService extends ImageService<ImageProfile> {
         return mapper.toDto(super.create(image));
     }
 
-    public ImageProfileDto update(UUID id, ImageProfileUpdateDto dto) {
+    public ImageSummaryDto update(UUID id, ImageProfileUpdateDto dto) {
         if (id == null || dto == null) {
             throw new BadRequestException("Image id and body are required");
         }
@@ -59,10 +60,36 @@ public class ImageProfileService extends ImageService<ImageProfile> {
     }
 
     public ImageProfileDto getProfileById(UUID id) {
-        return mapper.toDto(super.getById(id));
+        if (id == null) {
+            throw new BadRequestException("Image id is required");
+        }
+        ImageProfile imageProfile = super.getById(id);
+        if (imageProfile == null) {
+            throw new NotFoundException("Image profile does not exist");
+        }
+
+        return mapper.toProfileDto(imageProfile);
     }
 
-    public List<ImageProfileDto> getAllProfiles() {
+    public ImageGetRawDto getRawImage(UUID id) {
+        if (id == null) {
+            throw new BadRequestException("Image id is required");
+        }
+        ImageProfile imageProfile = super.getById(id);
+        if (imageProfile == null) {
+            throw new NotFoundException("Image profile does not exist");
+        }
+
+        File file = new File(imageProfile.getPath());
+
+        if (!Files.exists(file.toPath().normalize().toAbsolutePath())) {
+            throw new NotFoundException("Image file not found on the server");
+        }
+
+        return mapper.toRawImageDto(imageProfile, file, file.getName());
+    }
+
+    public List<ImageSummaryDto> getAllProfiles() {
         return super.getAll().stream().map(mapper::toDto).toList();
     }
 }

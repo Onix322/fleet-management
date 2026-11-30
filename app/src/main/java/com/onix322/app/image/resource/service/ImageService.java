@@ -2,9 +2,9 @@ package com.onix322.app.image.resource.service;
 
 import com.onix322.app.image.resource.model.ImageAbstract;
 import com.onix322.app.image.resource.repository.ImageRepository;
+import com.onix322.http.exception.client.NotFoundException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
-import jakarta.ws.rs.NotFoundException;
 
 import java.util.List;
 import java.util.Optional;

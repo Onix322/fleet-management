@@ -1,5 +1,6 @@
 package com.onix322.app.vehicle.resource.model.impl.mapper;
 
+import com.onix322.app.image.resource.model.impl.mapper.ImageProfileMapper;
 import com.onix322.app.vehicle.resource.model.impl.VehicleMotorized;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.*;
@@ -11,7 +12,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Mapper(config = MapperConfig.class)
+@Mapper(config = MapperConfig.class, uses = ImageProfileMapper.class)
 public interface VehicleMapper {
 
     VehicleMotorizedDto toVehicleMotorizedDto(Van van);
