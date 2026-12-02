@@ -1,12 +1,12 @@
 package com.onix322.app.integration.vehicle;
 
-import com.onix322.app.details.resource.model.imp.dao.VehicleDetails;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.*;
 import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
 import com.onix322.app.vehicle.resource.repository.VehicleRepository;
 import com.onix322.app.vehicle.resource.service.VanService;
+import com.onix322.app.vehicle.util.OwnershipType;
 import com.onix322.http.exception.client.BadRequestException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -45,14 +45,15 @@ public class VanServiceTest {
         VehicleMotorizedDto expectedReturnDto = VehicleMotorizedDto.builder().build();
 
         List<ImageProfile> imageProfiles = List.of(new ImageProfile());
-        VehicleDetails vehicleDetails = new VehicleDetails();
 
         Van mappedVan = new Van();
         mappedVan.setImages(imageProfiles);
-        mappedVan.setDetails(vehicleDetails);
+        mappedVan.setBrand("Mercedes");
+        mappedVan.setOwnType(OwnershipType.OWNED);
         Van createdVan = new Van();
         createdVan.setImages(imageProfiles);
-        createdVan.setDetails(vehicleDetails);
+        createdVan.setBrand("Mercedes");
+        createdVan.setOwnType(OwnershipType.OWNED);
 
         // WHEN
         when(vanMapper.toNewVan(givenAddDto)).thenReturn(mappedVan);

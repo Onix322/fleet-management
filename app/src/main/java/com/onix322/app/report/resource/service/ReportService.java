@@ -19,7 +19,7 @@ public class ReportService<T extends ReportAbstract> {
    private ReportRepository<T> reportRepository;
 
     public T create(T report) {
-        if (report.getVehicle().getId() == null || report.getDetails() == null) {
+        if (report.getVehicle().getId() == null || report.getTitle() == null) {
             throw new BadRequestException("Vehicle id and details are required");
         }
         return reportRepository.save(report);

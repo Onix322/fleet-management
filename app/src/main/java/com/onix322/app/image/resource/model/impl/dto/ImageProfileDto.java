@@ -16,4 +16,8 @@ public class ImageProfileDto {
     private URI path;
     private String name;
     private InspectionPerimeter inspectionPerimeter;
+    private Double width;
+    private Double height;
+    private Integer aspectRatioHeight;
+    private Integer aspectRatioWidth;
 }

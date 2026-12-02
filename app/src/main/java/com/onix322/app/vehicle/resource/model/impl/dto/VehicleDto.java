@@ -1,10 +1,11 @@
 package com.onix322.app.vehicle.resource.model.impl.dto;
 
-import com.onix322.app.details.resource.model.imp.dto.VehicleDetailsDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.vehicle.util.OperationalStatus;
+import com.onix322.app.vehicle.util.OwnershipType;
 import lombok.*;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -15,7 +16,12 @@ import java.util.UUID;
 @Builder
 public class VehicleDto {
     private UUID id;
-    private VehicleDetailsDto details;
+    private String brand;
+    private String model;
+    private Date constructionYear;
+    private OwnershipType ownType;
+    private Date registrationDate;
+    private Long totalMileage;
     private OperationalStatus operationalStatus;
     private List<ImageProfileDto> images;
 }

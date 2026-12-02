@@ -1,10 +1,8 @@
 package com.onix322.app.image.resource.model.impl.dao;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.onix322.app.damage.resource.model.DamageAbstract;
-import com.onix322.app.details.resource.model.imp.dao.ImageDetails;
 import com.onix322.app.image.resource.model.ImageAbstract;
-import jakarta.persistence.DiscriminatorValue;
+import com.onix322.app.report.resource.model.impl.dao.ReportDamage;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
@@ -19,5 +17,5 @@ public class ImageDamage extends ImageAbstract {
     @OneToOne
     @JoinColumn(name = "damage_id", referencedColumnName = "id")
     @JsonIgnoreProperties("imageDamage")
-    private DamageAbstract damage;
+    private ReportDamage damage;
 }

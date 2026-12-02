@@ -1,12 +1,7 @@
 package com.onix322.app.image.resource.model;
 
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.onix322.app.details.resource.model.imp.dao.ImageDetails;
-import com.onix322.app.image.resource.model.impl.dao.ImageDamage;
-import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
-import com.onix322.app.image.resource.model.impl.dao.ImageReport;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.net.URI;
@@ -21,10 +16,19 @@ public class ImageAbstract implements Image {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "image_path")
+    @Column(name = "image_path", nullable = false)
     private URI path;
 
-    @OneToOne
-    @JoinColumn(name = "details_id", referencedColumnName = "id")
-    private ImageDetails details;
+    @Column(name = "width", nullable = false)
+    private Double width;
+
+    @Column(name = "height", nullable = false)
+    private Double height;
+
+    @Column(name = "aspect_ratio_height", nullable = false)
+    private Integer aspectRatioHeight;
+
+    @Column(name = "aspect_ratio_width", nullable = false)
+    private Integer aspectRatioWidth;
+
 }

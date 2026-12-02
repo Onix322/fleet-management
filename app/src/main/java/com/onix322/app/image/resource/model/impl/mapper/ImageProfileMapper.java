@@ -57,12 +57,10 @@ public interface ImageProfileMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "vehicle", ignore = true)
-    @Mapping(target = "details", ignore = true)
     ImageProfile toEntity(ImageProfileCreateDto dto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "vehicle", ignore = true)
-    @Mapping(target = "details", ignore = true)
     void updateEntity(ImageProfileUpdateDto dto, @MappingTarget ImageProfile imageProfile);
 }

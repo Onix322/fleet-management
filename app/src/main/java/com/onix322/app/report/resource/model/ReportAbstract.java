@@ -1,16 +1,10 @@
 package com.onix322.app.report.resource.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.onix322.app.details.resource.model.imp.dao.ReportDetails;
 import com.onix322.app.image.resource.model.impl.dao.ImageReport;
-import com.onix322.app.report.resource.model.impl.dao.DamageReport;
-import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
-import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,12 +17,23 @@ public abstract class ReportAbstract implements Report {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @OneToOne(
-            mappedBy = "report",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private ReportDetails details;
+    @Column(name = "title", nullable = false)
+    private String title;
+
+    @Column(name = "description")
+    private String description;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @Column(name = "status")
+    private String status;
+
+    @Column(name = "type")
+    private String type;
 
     @OneToMany(
             mappedBy = "report",
@@ -37,8 +42,4 @@ public abstract class ReportAbstract implements Report {
     )
     private List<ImageReport> images;
 
-    @ManyToOne
-    @JoinColumn(name = "vehicle_id", referencedColumnName = "id")
-    @JsonIgnoreProperties("inspectionReports")
-    private VehicleAbstract vehicle;
 }

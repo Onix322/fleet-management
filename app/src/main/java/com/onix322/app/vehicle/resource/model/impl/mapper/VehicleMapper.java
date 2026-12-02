@@ -19,8 +19,7 @@ public interface VehicleMapper {
 
     VehicleMotorized toVehicleMotorized(VehicleDto vehicleDto);
 
-    @Mapping(target = "ownershipType", source = "details.ownType")
-    @Mapping(target = "totalMileage", source = "details.totalMileage")
+    @Mapping(target = "ownershipType", source = "ownType")
     VanGetAllDto toVanSummaryDto(Van van);
 
     Van toVan(VanAddDto vanDto);
@@ -47,9 +46,6 @@ public interface VehicleMapper {
 
     @AfterMapping
     default void linkChildren(@MappingTarget Van van) {
-        if (van.getDetails() != null) {
-            van.getDetails().setVehicle(van);
-        }
         if (van.getImages() != null) {
             van.getImages().forEach(image -> image.setVehicle(van));
         }

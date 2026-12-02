@@ -1,8 +1,8 @@
 package com.onix322.app.vehicle.resource.model.impl.dto;
 
-import com.onix322.app.details.resource.model.imp.dto.VehicleDetailsDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.vehicle.util.OperationalStatus;
+import com.onix322.app.vehicle.util.OwnershipType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,7 +21,12 @@ public class VanPageDto {
     private String licensePlate;
     private String vin;
     private OperationalStatus status;
-    private VehicleDetailsDto details;
+    private String brand;
+    private String model;
+    private Date constructionYear;
+    private OwnershipType ownType;
+    private Date registrationDate;
+    private Long totalMileage;
     private Date lastPTI;
     private List<ImageProfileDto> profileImages;
 }

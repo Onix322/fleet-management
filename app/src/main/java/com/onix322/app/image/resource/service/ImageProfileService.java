@@ -43,6 +43,7 @@ public class ImageProfileService extends ImageService<ImageProfile> {
         if (!vehicleService.exists(dto.getVehicleId())) {
             throw new NotFoundException("Vehicle does not exist");
         }
+
         ImageProfile image = mapper.toEntity(dto);
         Van vehicle = new Van();
         vehicle.setId(dto.getVehicleId());

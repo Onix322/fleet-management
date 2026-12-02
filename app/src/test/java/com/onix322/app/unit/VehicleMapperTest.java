@@ -1,7 +1,5 @@
 package com.onix322.app.unit;
 
-import com.onix322.app.details.resource.model.imp.dao.VehicleDetails;
-import com.onix322.app.details.resource.model.imp.dto.VehicleDetailsDto;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
@@ -28,13 +26,11 @@ public class VehicleMapperTest {
 
     @Test
     public void testToVan() {
-        VehicleDetailsDto detailsDto = VehicleDetailsDto.builder()
-                .brand("Mercedes")
-                .model("Sprinter")
-                .constructionYear(Date.valueOf("2020-01-01"))
-                .ownType(OwnershipType.OWNED)
-                .registrationDate(Date.valueOf("2020-02-01"))
-                .build();
+        String brand = "Mercedes";
+        String model = "Sprinter";
+        Date constructionYear = Date.valueOf("2020-01-01");
+        OwnershipType ownType = OwnershipType.OWNED;
+        Date registrationDate = Date.valueOf("2020-02-01");
         List<ImageProfileDto> imageDtos = List.of(ImageProfileDto.builder().id(UUID.randomUUID()).build());
         Date lastPTI = Date.valueOf(LocalDate.now());
         String vin = "1234567890";
@@ -42,7 +38,11 @@ public class VehicleMapperTest {
         String licensePlate = "ABC123";
 
         VanAddDto given = VanAddDto.builder()
-                .details(detailsDto)
+                .brand(brand)
+                .model(model)
+                .constructionYear(constructionYear)
+                .ownType(ownType)
+                .registrationDate(registrationDate)
                 .images(imageDtos)
                 .lastPTI(lastPTI)
                 .licensePlate(licensePlate)
@@ -58,13 +58,11 @@ public class VehicleMapperTest {
         assertEquals(lastPTI, testResult.getLastPTI());
         assertEquals(operationalStatus, testResult.getOperationalStatus());
 
-        assertNotNull(testResult.getDetails());
-        assertEquals(detailsDto.getBrand(), testResult.getDetails().getBrand());
-        assertEquals(detailsDto.getModel(), testResult.getDetails().getModel());
-        assertEquals(detailsDto.getConstructionYear(), testResult.getDetails().getConstructionYear());
-        assertEquals(detailsDto.getOwnType(), testResult.getDetails().getOwnType());
-        assertEquals(detailsDto.getRegistrationDate(), testResult.getDetails().getRegistrationDate());
-        assertSame(testResult, testResult.getDetails().getVehicle());
+        assertEquals(brand, testResult.getBrand());
+        assertEquals(model, testResult.getModel());
+        assertEquals(constructionYear, testResult.getConstructionYear());
+        assertEquals(ownType, testResult.getOwnType());
+        assertEquals(registrationDate, testResult.getRegistrationDate());
 
         assertNotNull(testResult.getImages());
         assertEquals(imageDtos.size(), testResult.getImages().size());
@@ -91,9 +89,7 @@ public class VehicleMapperTest {
         Van existing = new Van();
         existing.setVin("OLD-VIN");
         existing.setLicensePlate("OLD-PLATE");
-        VehicleDetails details = new VehicleDetails();
-        details.setBrand("Mercedes");
-        existing.setDetails(details);
+        existing.setBrand("Mercedes");
 
         VanUpdateDto given = VanUpdateDto.builder()
                 .licensePlate("NEW-PLATE")
@@ -103,16 +99,11 @@ public class VehicleMapperTest {
 
         assertEquals("NEW-PLATE", existing.getLicensePlate());
         assertEquals("OLD-VIN", existing.getVin());
-        assertSame(details, existing.getDetails());
-        assertSame(existing, existing.getDetails().getVehicle());
+        assertEquals("Mercedes", existing.getBrand());
     }
 
     @Test
     public void testToVehicleMotorizedDto() {
-        VehicleDetails details = new VehicleDetails();
-        details.setBrand("Mercedes");
-        details.setOwnType(OwnershipType.LEASED);
-
         ImageProfile image = new ImageProfile();
         image.setId(UUID.randomUUID());
 
@@ -120,7 +111,8 @@ public class VehicleMapperTest {
         given.setVin("VIN");
         given.setLicensePlate("PLATE");
         given.setOperationalStatus(OperationalStatus.WORKSHOP);
-        given.setDetails(details);
+        given.setBrand("Mercedes");
+        given.setOwnType(OwnershipType.LEASED);
         given.setImages(List.of(image));
 
         VehicleMotorizedDto result = vehicleMapper.toVehicleMotorizedDto(given);
@@ -130,9 +122,8 @@ public class VehicleMapperTest {
         assertEquals("VIN", result.getVin());
         assertEquals("PLATE", result.getLicensePlate());
         assertEquals(OperationalStatus.WORKSHOP, result.getOperationalStatus());
-        assertNotNull(result.getDetails());
-        assertEquals("Mercedes", result.getDetails().getBrand());
-        assertEquals(OwnershipType.LEASED, result.getDetails().getOwnType());
+        assertEquals("Mercedes", result.getBrand());
+        assertEquals(OwnershipType.LEASED, result.getOwnType());
         assertNotNull(result.getImages());
         assertEquals(1, result.getImages().size());
         assertEquals(image.getId(), result.getImages().getFirst().getId());
@@ -140,10 +131,6 @@ public class VehicleMapperTest {
 
     @Test
     public void testToVanSummaryDto() {
-        VehicleDetails details = new VehicleDetails();
-        details.setOwnType(OwnershipType.RENTED);
-        details.setTotalMileage(1234L);
-
         ImageProfile first = new ImageProfile();
         first.setId(UUID.randomUUID());
         ImageProfile second = new ImageProfile();
@@ -153,7 +140,8 @@ public class VehicleMapperTest {
         given.setVin("VIN");
         given.setLicensePlate("PLATE");
         given.setOperationalStatus(OperationalStatus.ACTIVE);
-        given.setDetails(details);
+        given.setOwnType(OwnershipType.RENTED);
+        given.setTotalMileage(1234L);
         given.setImages(List.of(first, second));
 
         VanGetAllDto result = vehicleMapper.toVanSummaryDto(given);
@@ -168,7 +156,7 @@ public class VehicleMapperTest {
     }
 
     @Test
-    public void testToVanSummaryDtoWithoutDetailsOrImages() {
+    public void testToVanSummaryDtoWithoutOwnershipOrMileage() {
         Van given = new Van();
         given.setLicensePlate("PLATE");
 
