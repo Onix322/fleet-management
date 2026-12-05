@@ -28,7 +28,6 @@ public class DamageReportMapperTest {
                 .createdAt(created)
                 .updatedAt(created)
                 .status("OPEN")
-                .type("DAMAGE")
                 .images(List.of())
                 .vehicle(VehicleDto.builder().id(vehicleId).build())
                 .build();
@@ -40,7 +39,6 @@ public class DamageReportMapperTest {
         assertEquals("desc", result.getDescription());
         assertEquals(created, result.getCreatedAt());
         assertEquals("OPEN", result.getStatus());
-        assertEquals("DAMAGE", result.getType());
         assertNotNull(result.getVehicle());
         assertEquals(vehicleId, result.getVehicle().getId());
     }

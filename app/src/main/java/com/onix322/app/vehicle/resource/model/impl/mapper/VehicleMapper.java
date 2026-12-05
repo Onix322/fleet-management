@@ -1,18 +1,14 @@
 package com.onix322.app.vehicle.resource.model.impl.mapper;
 
-import com.onix322.app.image.resource.model.impl.mapper.ImageProfileMapper;
+import com.onix322.app.image.resource.model.impl.mapper.ImageMapper;
+import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
 import com.onix322.app.vehicle.resource.model.impl.VehicleMotorized;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.*;
 import com.onix322.mapping.MapperConfig;
-import org.mapstruct.AfterMapping;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
-@Mapper(config = MapperConfig.class, uses = ImageProfileMapper.class)
+@Mapper(config = MapperConfig.class, uses = ImageMapper.class)
 public interface VehicleMapper {
 
     VehicleMotorizedDto toVehicleMotorizedDto(Van van);
@@ -42,7 +38,11 @@ public interface VehicleMapper {
 
     @Mapping(target = "profileImages", source = "images")
     @Mapping(target = "status", source = "operationalStatus")
+    @Mapping(target = "licensePlate", source = "licensePlate")
     VanPageDto toVanPageDto(Van van);
+
+    @Mapping(target = "licensePlate", source = "licensePlate")
+    VehicleDto toVehicleDto(Van van);
 
     @AfterMapping
     default void linkChildren(@MappingTarget Van van) {
@@ -51,4 +51,8 @@ public interface VehicleMapper {
         }
     }
 
+    @Named("toVehicleDto")
+    default VehicleDto toVehicleDto(VehicleAbstract vehicle) {
+        return vehicle instanceof Van van ? toVehicleDto(van) : null;
+    }
 }

@@ -14,4 +14,8 @@ public class ImageProfileCreateDto {
     private URI path;
     private UUID vehicleId;
     private InspectionPerimeter inspectionPerimeter;
+    private Integer aspectRatioHeight;
+    private Integer aspectRatioWidth;
+    private Integer height;
+    private Integer width;
 }

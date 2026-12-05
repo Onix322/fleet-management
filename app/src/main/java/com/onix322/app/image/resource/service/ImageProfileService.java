@@ -2,14 +2,13 @@ package com.onix322.app.image.resource.service;
 
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.image.resource.model.impl.dto.*;
-import com.onix322.app.image.resource.model.impl.mapper.ImageProfileMapper;
+import com.onix322.app.image.resource.model.impl.mapper.ImageMapper;
 import com.onix322.app.image.resource.repository.ImageRepository;
 import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.service.VehicleService;
 import com.onix322.http.exception.client.BadRequestException;
 import com.onix322.http.exception.client.NotFoundException;
-import com.onix322.http.exception.server.InternalServerErrorException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -22,12 +21,12 @@ import java.util.UUID;
 public class ImageProfileService extends ImageService<ImageProfile> {
 
     private final VehicleService<VehicleAbstract> vehicleService;
-    private final ImageProfileMapper mapper;
+    private final ImageMapper mapper;
 
     @Inject
     public ImageProfileService(ImageRepository<ImageProfile> imageRepository,
                                VehicleService<VehicleAbstract> vehicleService,
-                               ImageProfileMapper mapper) {
+                               ImageMapper mapper) {
         super(imageRepository);
         this.vehicleService = vehicleService;
         this.mapper = mapper;
@@ -44,11 +43,11 @@ public class ImageProfileService extends ImageService<ImageProfile> {
             throw new NotFoundException("Vehicle does not exist");
         }
 
-        ImageProfile image = mapper.toEntity(dto);
+        ImageProfile image = mapper.toImageProfile(dto);
         Van vehicle = new Van();
         vehicle.setId(dto.getVehicleId());
         image.setVehicle(vehicle);
-        return mapper.toDto(super.create(image));
+        return mapper.toImageSummaryDto(super.create(image));
     }
 
     public ImageSummaryDto update(UUID id, ImageProfileUpdateDto dto) {
@@ -57,7 +56,7 @@ public class ImageProfileService extends ImageService<ImageProfile> {
         }
         ImageProfile image = super.getById(id);
         mapper.updateEntity(dto, image);
-        return mapper.toDto(super.update(id, image));
+        return mapper.toImageSummaryDto(super.update(id, image));
     }
 
     public ImageProfileDto getProfileById(UUID id) {
@@ -91,6 +90,6 @@ public class ImageProfileService extends ImageService<ImageProfile> {
     }
 
     public List<ImageSummaryDto> getAllProfiles() {
-        return super.getAll().stream().map(mapper::toDto).toList();
+        return super.getAll().stream().map(mapper::toImageSummaryDto).toList();
     }
 }

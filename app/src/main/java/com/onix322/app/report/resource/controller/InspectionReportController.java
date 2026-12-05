@@ -25,7 +25,7 @@ public class InspectionReportController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response create(ReportAddDto report) {
         return Response.status(Response.Status.CREATED)
-                .entity(inspectionReportService.create(report))
+                .entity(inspectionReportService.createReport(report))
                 .build();
     }
 
@@ -33,7 +33,7 @@ public class InspectionReportController {
     @Path("/all")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAll() {
-        return Response.ok(inspectionReportService.getAll()).build();
+        return Response.ok(inspectionReportService.getAllInspections()).build();
     }
 
     @GET
@@ -41,7 +41,7 @@ public class InspectionReportController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getById(@PathParam("id") UUID id) {
 
-        return Response.ok(inspectionReportService.getById(id))
+        return Response.ok(inspectionReportService.getSummaryById(id))
                 .build();
     }
 

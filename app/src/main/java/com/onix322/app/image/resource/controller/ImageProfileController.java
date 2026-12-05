@@ -2,7 +2,6 @@ package com.onix322.app.image.resource.controller;
 
 import com.onix322.app.image.resource.model.impl.dto.ImageGetRawDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileCreateDto;
-import com.onix322.app.image.resource.model.impl.dto.ImageProfileDto;
 import com.onix322.app.image.resource.model.impl.dto.ImageProfileUpdateDto;
 import com.onix322.app.image.resource.service.ImageProfileService;
 import jakarta.inject.Inject;

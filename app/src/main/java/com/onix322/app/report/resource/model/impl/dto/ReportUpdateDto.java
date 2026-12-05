@@ -18,7 +18,6 @@ public class ReportUpdateDto {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String status;
-    private String type;
     private List<ImageReportDto> images;
     private VehicleDto vehicle;
 }
