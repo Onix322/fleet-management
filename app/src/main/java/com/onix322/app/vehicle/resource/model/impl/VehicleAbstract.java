@@ -1,18 +1,18 @@
 package com.onix322.app.vehicle.resource.model.impl;
 
 import com.fasterxml.jackson.annotation.*;
-import com.onix322.app.details.resource.model.imp.dao.VehicleDetails;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
-import com.onix322.app.report.resource.model.impl.dao.DamageReport;
+import com.onix322.app.report.resource.model.impl.dao.ReportDamage;
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
 import com.onix322.app.vehicle.resource.model.Vehicle;
-import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.util.OperationalStatus;
+import com.onix322.app.vehicle.util.OwnershipType;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.BatchSize;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,14 +30,24 @@ public abstract class VehicleAbstract implements Vehicle {
     @Column(name = "operational_status", nullable = false)
     private OperationalStatus operationalStatus;
 
-    @OneToOne(
-            mappedBy = "vehicle",
-            orphanRemoval = true,
-            optional = false,
-            cascade = CascadeType.ALL
-    )
-    @JsonIgnoreProperties("vehicle")
-    private VehicleDetails details;
+    @Column(name = "brand", nullable = false)
+    private String brand;
+
+    @Column(name = "model")
+    private String model;
+
+    @Column(name = "construction_year")
+    private Date constructionYear;
+
+    @Column(name = "ownership_type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private OwnershipType ownType;
+
+    @Column(name = "registration_date")
+    private Date registrationDate;
+
+    @Column(name = "total_mileage")
+    private Long totalMileage;
 
     @OneToMany(
             mappedBy = "vehicle",
@@ -64,5 +74,5 @@ public abstract class VehicleAbstract implements Vehicle {
     )
     @JsonIgnoreProperties("vehicle")
     @BatchSize(size = 10)
-    private List<DamageReport> damageReports;
+    private List<ReportDamage> reportDamages;
 }

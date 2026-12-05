@@ -2,7 +2,7 @@ package com.onix322.app.report.guice;
 
 import com.google.inject.AbstractModule;
 import com.onix322.app.report.resource.model.ReportAbstract;
-import com.onix322.app.report.resource.model.impl.dao.DamageReport;
+import com.onix322.app.report.resource.model.impl.dao.ReportDamage;
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
 import com.onix322.app.report.resource.repository.ReportRepository;
 import jakarta.inject.Singleton;
@@ -16,7 +16,7 @@ public class ReportModule extends AbstractModule {
     private static final Set<Class<?>> REPORT_ENTITIES = Set.of(
             ReportAbstract.class,
             ReportInspection.class,
-            DamageReport.class
+            ReportDamage.class
     );
 
     @Override

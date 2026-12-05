@@ -22,7 +22,7 @@ public class VehicleService<T extends VehicleAbstract> {
     }
 
     public T create(T van) {
-        if (van.getDetails() == null || van.getImages().isEmpty()) {
+        if (van.getBrand() == null || van.getOwnType() == null || van.getImages().isEmpty()) {
             throw new BadRequestException("Vehicle details or profile images cannot be null / empty");
         }
         return vanRepository.save(van);

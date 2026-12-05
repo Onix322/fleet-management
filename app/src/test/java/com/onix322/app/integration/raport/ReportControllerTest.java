@@ -45,13 +45,13 @@ public class ReportControllerTest {
         ReportSummaryDto expected = new ReportSummaryDto();
 
         if (thrown != null) {
-            when(this.reportService.create(given)).thenThrow(thrown);
+            when(this.reportService.createReport(given)).thenThrow(thrown);
             assertThrows(Exception.class, () -> this.reportController.create(given));
             return;
         }
 
         // When
-        when(this.reportService.create(given)).thenReturn(expected);
+        when(this.reportService.createReport(given)).thenReturn(expected);
         Response response = this.reportController.create(given);
         // Then
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
@@ -73,24 +73,23 @@ public class ReportControllerTest {
     @ParameterizedTest
     @MethodSource("getByIdScenarios")
     public void testGetById(Response.Status expectedStatus, Exception thrown) {
-        // Given
-        ReportInspection reportInspection = new ReportInspection();
         UUID reportId = UUID.randomUUID();
 
         if (thrown != null) {
-            when(this.reportService.getById(reportId)).thenThrow(thrown);
+            when(this.reportService.getSummaryById(reportId)).thenThrow(thrown);
             assertThrows(thrown.getClass(), () -> this.reportController.getById(reportId));
             return;
         }
 
-        // When
-        when(this.reportService.getById(reportId)).thenReturn(reportInspection);
+        ReportSummaryDto expected = new ReportSummaryDto();
+        expected.setId(reportId);
 
-        // Then
+        when(this.reportService.getSummaryById(reportId)).thenReturn(expected);
+
         Response response = this.reportController.getById(reportId);
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
         assertNotNull(response.getEntity());
-        assertEquals(reportInspection, response.getEntity());
+        assertEquals(expected, response.getEntity());
     }
 
     @ParameterizedTest
@@ -99,7 +98,7 @@ public class ReportControllerTest {
         // Given
         UUID reportId = UUID.randomUUID();
 
-        if(thr != null) {
+        if (thr != null) {
             when(this.reportService.delete(reportId)).thenThrow(thr);
             assertThrows(thr.getClass(), () -> this.reportController.delete(reportId));
             return;
@@ -126,6 +125,7 @@ public class ReportControllerTest {
     static Stream<Arguments> getByIdScenarios() {
         return Stream.of(
                 Arguments.of(Response.Status.OK, (Exception) null),
+                Arguments.of(Response.Status.BAD_REQUEST, new BadRequestException("Report id is required")),
                 Arguments.of(Response.Status.NOT_FOUND, new NotFoundException("Report not found")),
                 Arguments.of(Response.Status.INTERNAL_SERVER_ERROR, new InternalServerErrorException("Unexpected database error"))
         );

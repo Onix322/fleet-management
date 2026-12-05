@@ -85,4 +85,9 @@ public class BaseRepository<T, ID> {
         }
         return orm.executeWithResult(em -> em.find(type, id) != null);
     }
+
+    // used only for testing
+    protected void setOrm(ORM orm) {
+        this.orm = orm;
+    }
 }

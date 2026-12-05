@@ -1,10 +1,10 @@
 package com.onix322.app.integration.vehicle;
 
-import com.onix322.app.details.resource.model.imp.dao.VehicleDetails;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.repository.VehicleRepository;
 import com.onix322.app.vehicle.resource.service.VehicleService;
+import com.onix322.app.vehicle.util.OwnershipType;
 import com.onix322.http.exception.client.BadRequestException;
 import com.onix322.http.exception.client.NotFoundException;
 import com.onix322.http.exception.server.InternalServerErrorException;
@@ -42,12 +42,11 @@ public class VehicleServiceTest {
         ImageProfile image3 = new ImageProfile();
         List<ImageProfile> images = List.of(image1, image2, image3);
 
-        VehicleDetails details = new VehicleDetails();
-
         Van van = new Van();
         van.setId(UUID.randomUUID());
         van.setImages(images);
-        van.setDetails(details);
+        van.setBrand("Mercedes");
+        van.setOwnType(OwnershipType.OWNED);
 
         when(vanRepository.save(van)).thenReturn(van);
 
@@ -70,12 +69,11 @@ public class VehicleServiceTest {
         ImageProfile image3 = new ImageProfile();
         List<ImageProfile> images = List.of(image1, image2, image3);
 
-        VehicleDetails details = new VehicleDetails();
-
         Van van = new Van();
         van.setId(UUID.randomUUID());
         van.setImages(images);
-        van.setDetails(details);
+        van.setBrand("Mercedes");
+        van.setOwnType(OwnershipType.OWNED);
 
         when(vanRepository.save(van)).thenThrow(new BadRequestException("Vehicle not found"));
 

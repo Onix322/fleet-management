@@ -9,7 +9,9 @@ import com.onix322.app.report.resource.repository.ReportRepository;
 import com.onix322.http.exception.client.BadRequestException;
 import jakarta.inject.Inject;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class InspectionReportService extends ReportService<ReportInspection> {
     private final ReportMapper mapper;
@@ -20,7 +22,7 @@ public class InspectionReportService extends ReportService<ReportInspection> {
         this.mapper = mapper;
     }
 
-    public ReportSummaryDto create(ReportAddDto reportInspectionDto) {
+    public ReportSummaryDto createReport(ReportAddDto reportInspectionDto) {
         if (reportInspectionDto == null) {
             throw new IllegalArgumentException("ReportInspection cannot be null");
         }
@@ -37,5 +39,17 @@ public class InspectionReportService extends ReportService<ReportInspection> {
         mapper.updateReportInspection(reportDto, report);
         ReportInspection updated = super.update(id, report);
         return mapper.toReportSummaryDto(updated);
+    }
+
+    public ReportSummaryDto getSummaryById(UUID id) {
+        if (id == null) {
+            throw new BadRequestException("Report id is required");
+        }
+        ReportInspection report = super.getById(id);
+        return mapper.toReportSummaryDto(report);
+    }
+
+    public List<ReportSummaryDto> getAllInspections() {
+        return super.getAll().stream().map(mapper::toReportSummaryDto).collect(Collectors.toList());
     }
 }
