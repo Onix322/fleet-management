@@ -19,7 +19,7 @@ This guide covers the local build, run workflow, project conventions, and the sp
 | JDK | 21 |
 | Maven | 3.9 or newer |
 | PostgreSQL | A running instance reachable from the configured JDBC URL |
-| IntelliJ IDEA | Optional; the repository contains IDEA project metadata |
+| IntelliJ IDEA | Optional; open the repository root as a Maven project |
 
 Use a JDK 21 toolchain. Lombok 1.18.36 is pinned in the parent POM and does not support newer JDK internals, so building with JDK 25 or 27 can fail with a `com.sun.tools.javac.code.TypeTag :: UNKNOWN` compiler error even though the source release is 21.
 
@@ -129,7 +129,7 @@ A missing root resource produces a `404`; the important check is that Tomcat ans
 
 ## 6. IDE setup
 
-The repository includes `.idea/` metadata:
+The `.idea/` directory is ignored (see `.gitignore`) and is not committed. When opening the project:
 
 - Maven project rooted at `pom.xml`;
 - project SDK configured as Temurin 21;
@@ -156,7 +156,7 @@ The project separates stable infrastructure from evolving business code:
 | Layer | Modules | Documentation |
 | --- | --- | --- |
 | Framework | `config`, `persistence`, `server`, `launcher` | [FRAMEWORK.md](FRAMEWORK.md) |
-| Support | `initializer` | [FRAMEWORK.md](FRAMEWORK.md) |
+| Support | `initializer`, `exif-extractor` | [FRAMEWORK.md](FRAMEWORK.md) |
 | Application | `app` | [APPLICATION.md](APPLICATION.md) |
 
 When a change affects infrastructure, update the framework docs. When a change affects features, endpoints, or entities, update the application docs.
@@ -172,6 +172,7 @@ When a change affects infrastructure, update the framework docs. When a change a
 - `server` — HTTP container and Guice/HK2 bridges;
 - `launcher` — composition root and entry point;
 - `initializer` — generic entity/repository registration support;
+- `exif-extractor` — image metadata extraction (EXIF/HEIC/RAW), pixel dimensions and aspect ratio;
 - `app` — business features.
 
 Business code does not belong in the framework or support modules.
@@ -323,6 +324,7 @@ Test sources belong in each module's `src/test/java` directory. The current suit
 | `app` | `VanControllerTest` | controller status codes and response bodies with a mocked service |
 | `app` | `ReportControllerTest` | controller status codes and response bodies with a mocked service |
 | `app` | `VehicleServiceTest` | service validation and repository delegation with a mocked repository |
+| `exif-extractor` | `ExifExtractorTest` | dimensions and aspect ratio from generated JPEG/PNG fixtures, key normalization, optional real-file fixtures |
 
 The `app` test packages use an `integration` name, but the tests do not start a database or an HTTP container. Add a separate integration test setup when persistence behavior against PostgreSQL must be verified.
 
@@ -357,6 +359,7 @@ Each Maven module produces a library JAR:
 | `server` | Embedded server, Jersey configuration, Guice/HK2 bridges |
 | `launcher` | `LauncherModule` and the application entry point |
 | `initializer` | `InitializerModule` and `TypeFactory` |
+| `exif-extractor` | `ExifExtractor`/`ImageMetadata` contracts, Drew-based implementation, `AspectRatio` |
 | `app` | Feature modules, resources, services, repositories, entities |
 
 The application is assembled at runtime from these JARs plus their transitive dependencies. There is no shaded or executable JAR.
