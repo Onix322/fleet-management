@@ -111,7 +111,7 @@ Framework modules are documented in [docs/FRAMEWORK.md](docs/FRAMEWORK.md). The 
 - JDK 21
 - Maven 3.9 or newer
 - PostgreSQL reachable at the configured host and port
-- Optional: IntelliJ IDEA (the project is configured for it)
+- Optional: IntelliJ IDEA (open the repository root as a Maven project)
 
 The default connection settings and all runtime properties are defined in [`config/src/main/resources/application.properties`](config/src/main/resources/application.properties).
 

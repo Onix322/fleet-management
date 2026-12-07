@@ -41,7 +41,6 @@ public interface VehicleMapper {
     @Mapping(target = "licensePlate", source = "licensePlate")
     VanPageDto toVanPageDto(Van van);
 
-    @Mapping(target = "licensePlate", source = "licensePlate")
     VehicleDto toVehicleDto(Van van);
 
     @AfterMapping
