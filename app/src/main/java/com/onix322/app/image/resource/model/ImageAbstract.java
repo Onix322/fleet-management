@@ -19,6 +19,11 @@ public class ImageAbstract implements Image {
     @Column(name = "image_path", nullable = false)
     private URI path;
 
+    // the file actual human-readable name witch will be stored in the database
+    // NOT ON THE DISK | THAT IS THE UUID
+    @Column(name = "name")
+    private String name;
+
     @Column(name = "width", nullable = false)
     private Double width;
 
