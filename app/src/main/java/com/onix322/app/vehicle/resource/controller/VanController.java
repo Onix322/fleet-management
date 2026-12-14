@@ -23,12 +23,11 @@ public class VanController {
     }
 
     @POST
-    @Path("/create")
-    @Consumes(MediaType.APPLICATION_JSON)
+    @Path("/from-draft/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response create(VanAddDto van) {
+    public Response createFromDraft(@PathParam("id") UUID id) {
         return Response.status(Response.Status.CREATED)
-                .entity(vanService.create(van))
+                .entity(vanService.createFromDraft(id))
                 .build();
     }
 

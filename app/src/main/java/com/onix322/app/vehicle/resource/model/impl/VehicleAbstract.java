@@ -1,6 +1,8 @@
 package com.onix322.app.vehicle.resource.model.impl;
 
 import com.fasterxml.jackson.annotation.*;
+import com.onix322.app.draft.resource.model.DraftAbstract;
+import com.onix322.app.draft.resource.model.dao.DraftVan;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.report.resource.model.impl.dao.ReportDamage;
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
