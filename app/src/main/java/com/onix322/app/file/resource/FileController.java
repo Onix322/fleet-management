@@ -1,10 +1,8 @@
 package com.onix322.app.file.resource;
 
 import com.onix322.app.file.resource.model.FileDownload;
-import com.onix322.app.image.resource.model.ImageAbstract;
-import com.onix322.app.image.resource.model.impl.dao.ImageReport;
-import com.onix322.app.image.resource.model.impl.dto.ImageGetRawDto;
 import com.onix322.app.file.resource.model.FileUpload;
+import com.onix322.app.image.resource.service.ImageService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.HttpHeaders;
@@ -18,21 +16,26 @@ import java.util.UUID;
 public class FileController {
 
     private final FileService service;
+    private final ImageService imageService;
 
     @Inject
-    public FileController(FileService service) {
+    public FileController(FileService service, ImageService imageService) {
         this.service = service;
+        this.imageService = imageService;
     }
 
     @POST
     @Consumes(MediaType.MULTIPART_FORM_DATA)
     public Response uploadImage(FileUpload file) {
-        String imageReport = service.upload(file);
-        return Response.ok(imageReport).build();
+        File image = service.upload(file);
+
+        // imageService.create(image);
+
+        return Response.ok(image.getName()).build();
     }
 
     @GET
-    @Path("/raw/{id}") // TODO replace API from "/raw/{id}" to an empty path because it's not needed
+    @Path("/{id}")
     @Produces({"image/jpeg", "image/png", "image/webp", "image/gif",
             MediaType.APPLICATION_OCTET_STREAM})
     public Response download(@PathParam("id") UUID id) {
