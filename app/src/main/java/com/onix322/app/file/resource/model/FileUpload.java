@@ -11,5 +11,6 @@ import java.util.UUID;
 @Getter
 public class FileUpload {
     private UUID draftId;
+    private String fileName;
     private byte[] data;
 }

@@ -2,6 +2,7 @@ package com.onix322.app.draft.guice;
 
 import com.google.inject.AbstractModule;
 import com.onix322.app.draft.resource.model.DraftAbstract;
+import com.onix322.app.draft.resource.model.dao.DraftImage;
 import com.onix322.app.draft.resource.model.dao.DraftVan;
 import com.onix322.app.draft.resource.reposiotry.DraftRepository;
 import onix322.initializer.guice.InitializerModule;
@@ -12,6 +13,7 @@ public class DraftModule extends AbstractModule {
 
     private static final Set<Class<?>> IMAGE_ENTITIES = Set.of(
             DraftAbstract.class,
+            DraftImage.class,
             DraftVan.class
     );
 

@@ -7,6 +7,8 @@ import com.onix322.server.config.Hk2IntoGuiceBridge;
 import com.onix322.server.impl.TomcatServer;
 import jakarta.inject.Singleton;
 import jakarta.servlet.Filter;
+import jakarta.ws.rs.core.Feature;
+import org.glassfish.jersey.media.multipart.MultiPartFeature;
 
 @Singleton
 public class ServerModule extends AbstractModule {
@@ -16,5 +18,8 @@ public class ServerModule extends AbstractModule {
         install(new Hk2IntoGuiceBridge());
 
         Multibinder.newSetBinder(binder(), Filter.class);
+        Multibinder.newSetBinder(binder(), Feature.class)
+                .addBinding()
+                .toInstance(new MultiPartFeature());
     }
 }

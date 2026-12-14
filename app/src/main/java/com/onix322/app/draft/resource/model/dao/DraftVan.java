@@ -5,6 +5,7 @@ import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.util.OperationalStatus;
 import com.onix322.app.vehicle.util.OwnershipType;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -52,10 +53,14 @@ public class DraftVan extends DraftAbstract {
     @Enumerated(EnumType.STRING)
     private OperationalStatus operationalStatus;
 
-    @ElementCollection
-    @CollectionTable(name = "draft_van_images", joinColumns = @JoinColumn(name = "draft_id"))
-    @Column(name = "image")
-    private List<String> images;
+    @OneToMany(
+            mappedBy = "draft",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.EAGER
+    )
+    @JsonIgnoreProperties("draft")
+    private List<DraftImage> images;
 
     @OneToOne(mappedBy = "draft", fetch = FetchType.LAZY)
     @ToString.Exclude

@@ -17,7 +17,7 @@ import java.util.function.Function;
 @Singleton
 public class VehicleService<T extends VehicleAbstract> {
 
-    private final VehicleRepository<T> repository;
+    protected final VehicleRepository<T> repository;
 
     @Inject
     public VehicleService(VehicleRepository<T> repository) {

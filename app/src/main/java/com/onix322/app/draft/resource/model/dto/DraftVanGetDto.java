@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.sql.Date;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -28,4 +29,5 @@ public class DraftVanGetDto {
     private OperationalStatus operationalStatus;
     private DraftStatus draftStatus;
     private Instant createdAt;
+    private List<DraftImageDto> images;
 }
