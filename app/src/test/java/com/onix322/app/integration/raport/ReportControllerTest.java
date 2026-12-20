@@ -2,7 +2,6 @@ package com.onix322.app.integration.raport;
 
 import com.onix322.app.report.resource.controller.InspectionReportController;
 import com.onix322.app.report.resource.model.impl.dao.ReportInspection;
-import com.onix322.app.report.resource.model.impl.dto.ReportAddDto;
 import com.onix322.app.report.resource.model.impl.dto.ReportSummaryDto;
 import com.onix322.app.report.resource.service.InspectionReportService;
 import com.onix322.http.exception.client.NotFoundException;
@@ -39,25 +38,24 @@ public class ReportControllerTest {
 
     @ParameterizedTest
     @MethodSource("createScenarios")
-    public void testCreateMethod(Response.Status expectedStatus, Exception thrown) {
+    public void testCreateFromDraftMethod(Response.Status expectedStatus, Exception thrown) {
         // Given
-        ReportAddDto given = new ReportAddDto();
+        UUID draftId = UUID.randomUUID();
         ReportSummaryDto expected = new ReportSummaryDto();
 
         if (thrown != null) {
-            when(this.reportService.createReport(given)).thenThrow(thrown);
-            assertThrows(Exception.class, () -> this.reportController.create(given));
+            when(this.reportService.createFromDraft(draftId)).thenThrow(thrown);
+            assertThrows(Exception.class, () -> this.reportController.createFromDraft(draftId));
             return;
         }
 
         // When
-        when(this.reportService.createReport(given)).thenReturn(expected);
-        Response response = this.reportController.create(given);
+        when(this.reportService.createFromDraft(draftId)).thenReturn(expected);
+        Response response = this.reportController.createFromDraft(draftId);
         // Then
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
         assertNotNull(response.getEntity());
         assertEquals(expected, response.getEntity());
-
     }
 
     @Test
