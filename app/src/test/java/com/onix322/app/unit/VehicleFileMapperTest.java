@@ -20,7 +20,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class VehicleMapperTest {
+public class VehicleFileMapperTest {
 
     private final VehicleMapper vehicleMapper = Mappers.getMapper(VehicleMapper.class);
 

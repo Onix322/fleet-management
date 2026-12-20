@@ -41,5 +41,9 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.onix322</groupId>
+            <artifactId>exif-extractor</artifactId>
+        </dependency>
     </dependencies>
 </project>

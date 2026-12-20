@@ -16,11 +16,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class ExifExtractorTest {
@@ -109,5 +105,22 @@ class ExifExtractorTest {
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         assertTrue(ImageIO.write(image, format, path.toFile()), "cannot write " + format);
         return path.toFile();
+    }
+
+    @Test
+    void printMetadataFromFixtures() throws IOException {
+        Path fixtures = Path.of("src/test/resources/fixtures");
+        assumeTrue(Files.isDirectory(fixtures), "no fixtures directory");
+
+        List<Path> files;
+        try (Stream<Path> stream = Files.list(fixtures)) {
+            files = stream.filter(Files::isRegularFile).toList();
+        }
+        assumeTrue(!files.isEmpty(), "no fixtures present");
+
+        for (Path fixture : files) {
+            ImageMetadata metadata = exifExtractor.extract(fixture.toFile());
+            System.out.println(metadata);
+        }
     }
 }

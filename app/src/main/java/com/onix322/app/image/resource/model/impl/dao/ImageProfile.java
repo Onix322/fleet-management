@@ -11,9 +11,15 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
+@Table(
+        name = "ImageProfile",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_image_profile_vehicle_perimeter",
+                columnNames = {"vehicle_id", "inspection_perimeter"})
+)
 public class ImageProfile extends ImageAbstract {
 
-    @Column(name = "inspection_perimeter", nullable = false, unique = true)
+    @Column(name = "inspection_perimeter", nullable = false)
     @Enumerated(EnumType.STRING)
     private InspectionPerimeter inspectionPerimeter;
 

@@ -1,5 +1,9 @@
 package com.onix322.app.vehicle.resource.model.impl.mapper;
 
+import com.onix322.app.draft.resource.model.dao.DraftImage;
+import com.onix322.app.draft.resource.model.dao.DraftVan;
+import com.onix322.app.draft.util.DraftStatus;
+import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.image.resource.model.impl.mapper.ImageMapper;
 import com.onix322.app.vehicle.resource.model.impl.VehicleAbstract;
 import com.onix322.app.vehicle.resource.model.impl.VehicleMotorized;
@@ -43,6 +47,18 @@ public interface VehicleMapper {
 
     VehicleDto toVehicleDto(Van van);
 
+    @Mapping(target = "id", ignore = true)
+    Van toVanFromDraft(DraftVan draftVan);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "vehicle", ignore = true)
+    ImageProfile toImageProfile(DraftImage draftImage);
+
+    @Named("toVehicleDto")
+    default VehicleDto toVehicleDto(VehicleAbstract vehicle) {
+        return vehicle instanceof Van van ? toVehicleDto(van) : null;
+    }
+
     @AfterMapping
     default void linkChildren(@MappingTarget Van van) {
         if (van.getImages() != null) {
@@ -50,8 +66,10 @@ public interface VehicleMapper {
         }
     }
 
-    @Named("toVehicleDto")
-    default VehicleDto toVehicleDto(VehicleAbstract vehicle) {
-        return vehicle instanceof Van van ? toVehicleDto(van) : null;
+    @AfterMapping
+    default void finalizingDraft(@MappingTarget Van van, DraftVan draftVan) {
+        van.setDraft(draftVan);
+        draftVan.setVan(van);
+        draftVan.setDraftStatus(DraftStatus.FINALIZED);
     }
 }

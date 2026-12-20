@@ -87,6 +87,11 @@
                 <artifactId>initializer</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.onix322</groupId>
+                <artifactId>exif-extractor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- Database & ORM (PostgreSQL + Hibernate + JPA) -->
             <dependency>

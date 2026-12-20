@@ -3,6 +3,7 @@ package com.onix322.app.vehicle.resource.model.impl;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.*;
 
 import java.sql.Date;
@@ -12,6 +13,7 @@ import java.sql.Date;
 @Data
 @NoArgsConstructor
 @ToString(callSuper = true)
+@Table(name = "vehicle_motorized")
 public class VehicleMotorized extends VehicleAbstract {
 
     @Column(name = "last_pti")

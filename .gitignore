@@ -44,3 +44,8 @@ build/
 
 ### Local scratch ###
 null/
+storage/
+
+### Personal notes ###
+docs/NOTES.md
+

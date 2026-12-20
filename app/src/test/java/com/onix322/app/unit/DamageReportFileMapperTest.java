@@ -13,7 +13,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DamageReportMapperTest {
+public class DamageReportFileMapperTest {
 
     private final ReportMapper mapper = Mappers.getMapper(ReportMapper.class);
 
