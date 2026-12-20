@@ -1,6 +1,5 @@
 package com.onix322.app.report.resource.controller;
 
-import com.onix322.app.report.resource.model.impl.dto.ReportAddDto;
 import com.onix322.app.report.resource.model.impl.dto.ReportUpdateDto;
 import com.onix322.app.report.resource.service.InspectionReportService;
 import jakarta.inject.Inject;
@@ -20,12 +19,11 @@ public class InspectionReportController {
     private InspectionReportService inspectionReportService;
 
     @POST
-    @Path("/create")
-    @Consumes(MediaType.APPLICATION_JSON)
+    @Path("/from-draft/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response create(ReportAddDto report) {
+    public Response createFromDraft(@PathParam("id") UUID id) {
         return Response.status(Response.Status.CREATED)
-                .entity(inspectionReportService.createReport(report))
+                .entity(inspectionReportService.createFromDraft(id))
                 .build();
     }
 

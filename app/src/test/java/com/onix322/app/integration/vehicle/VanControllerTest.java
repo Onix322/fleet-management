@@ -2,7 +2,6 @@ package com.onix322.app.integration.vehicle;
 
 import com.onix322.app.vehicle.resource.controller.VanController;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
-import com.onix322.app.vehicle.resource.model.impl.dto.VanAddDto;
 import com.onix322.app.vehicle.resource.model.impl.dto.VanPageDto;
 import com.onix322.app.vehicle.resource.model.impl.dto.VehicleMotorizedDto;
 import com.onix322.app.vehicle.resource.service.VanService;
@@ -47,18 +46,19 @@ public class VanControllerTest {
 
     @ParameterizedTest
     @MethodSource("createdScenarios")
-    public void testCreatedMethodWhenException(Response.Status expectedStatus, Exception thrown) {
-        VanAddDto given = new VanAddDto();
-        VehicleMotorizedDto expected = VehicleMotorizedDto.builder().build();
+    public void testCreateFromDraftMethod(Response.Status expectedStatus, Exception thrown) {
+        UUID draftId = UUID.randomUUID();
+        VanPageDto expected = new VanPageDto();
+        expected.setId(draftId);
 
         if (thrown != null) {
-            when(this.vanService.create(given)).thenThrow(thrown);
-            assertThrows(thrown.getClass(), () -> this.vanController.create(given));
+            when(this.vanService.createFromDraft(draftId)).thenThrow(thrown);
+            assertThrows(thrown.getClass(), () -> this.vanController.createFromDraft(draftId));
             return;
         }
 
-        when(this.vanService.create(given)).thenReturn(expected);
-        Response response = this.vanController.create(given);
+        when(this.vanService.createFromDraft(draftId)).thenReturn(expected);
+        Response response = this.vanController.createFromDraft(draftId);
         assertEquals(expectedStatus.getStatusCode(), response.getStatus());
 
         assertNotNull(response.getEntity());

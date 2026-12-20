@@ -1,25 +1,35 @@
 package com.onix322.app.integration.vehicle;
 
+import com.onix322.app.draft.resource.model.dao.DraftImage;
+import com.onix322.app.draft.resource.model.dao.DraftVan;
+import com.onix322.app.draft.resource.reposiotry.DraftRepository;
+import com.onix322.app.draft.util.DraftStatus;
+import com.onix322.app.file.resource.FileService;
 import com.onix322.app.image.resource.model.impl.dao.ImageProfile;
 import com.onix322.app.vehicle.resource.model.impl.dao.Van;
 import com.onix322.app.vehicle.resource.model.impl.dto.*;
 import com.onix322.app.vehicle.resource.model.impl.mapper.VehicleMapper;
 import com.onix322.app.vehicle.resource.repository.VehicleRepository;
 import com.onix322.app.vehicle.resource.service.VanService;
+import com.onix322.app.vehicle.util.OperationalStatus;
 import com.onix322.app.vehicle.util.OwnershipType;
 import com.onix322.http.exception.client.BadRequestException;
+import com.onix322.http.exception.client.ConflictException;
+import com.onix322.http.exception.client.NotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -29,51 +39,105 @@ public class VanServiceTest {
     private VehicleRepository<Van> vanRepository;
     @Mock
     private VehicleMapper vanMapper;
+    @Mock
+    private DraftRepository<DraftVan> draftRepository;
+    @Mock
+    private FileService fileService;
 
     private VanService vanService;
 
     @BeforeEach
     public void setUp() {
-        vanService = new VanService(vanRepository, vanMapper);
+        vanService = new VanService(vanRepository, vanMapper, draftRepository, fileService);
     }
 
     @Test
-    public void testCreateVanSuccess() {
-
+    public void testCreateFromDraftSuccess() {
         // GIVEN
-        VanAddDto givenAddDto = new VanAddDto();
-        VehicleMotorizedDto expectedReturnDto = VehicleMotorizedDto.builder().build();
-
-        List<ImageProfile> imageProfiles = List.of(new ImageProfile());
+        DraftVan draft = validDraft();
+        DraftImage image = draft.getImages().getFirst();
+        Path source = Path.of(image.getPath());
+        Path target = Path.of("build/tmp/vehicle").resolve(image.getId() + ".jpeg");
 
         Van mappedVan = new Van();
-        mappedVan.setImages(imageProfiles);
-        mappedVan.setBrand("Mercedes");
-        mappedVan.setOwnType(OwnershipType.OWNED);
-        Van createdVan = new Van();
-        createdVan.setImages(imageProfiles);
-        createdVan.setBrand("Mercedes");
-        createdVan.setOwnType(OwnershipType.OWNED);
+        Van savedVan = new Van();
+        VanPageDto expected = new VanPageDto();
+        expected.setId(savedVan.getId());
+
+        when(draftRepository.find(draft.getId())).thenReturn(Optional.of(draft));
+        when(fileService.storagePath("vehicle", draft.getId(), image.getId() + ".jpeg")).thenReturn(target);
+        when(vanMapper.toVanFromDraft(draft)).thenReturn(mappedVan);
+        when(vanRepository.save(mappedVan)).thenReturn(savedVan);
+        when(vanMapper.toVanPageDto(savedVan)).thenReturn(expected);
 
         // WHEN
-        when(vanMapper.toNewVan(givenAddDto)).thenReturn(mappedVan);
-        when(vanRepository.save(mappedVan)).thenReturn(createdVan);
-        when(vanMapper.toVehicleMotorizedDto(createdVan)).thenReturn(expectedReturnDto);
+        VanPageDto result = vanService.createFromDraft(draft.getId());
 
         // THEN
-        VehicleMotorizedDto result = vanService.create(givenAddDto);
-        assertEquals(expectedReturnDto, result);
+        assertEquals(expected, result);
+        verify(draftRepository).find(draft.getId());
+        verify(fileService).move(source.toFile(), target);
+        verify(vanMapper).toVanFromDraft(draft);
         verify(vanRepository).save(mappedVan);
-        verify(vanMapper).toVehicleMotorizedDto(createdVan);
-        verify(vanMapper).toNewVan(givenAddDto);
+        verify(vanMapper).toVanPageDto(savedVan);
     }
 
     @Test
-    public void testCreateWhenThrowsException() {
-        assertThrows(BadRequestException.class, () -> vanService.create((VanAddDto) null));
-        verify(vanMapper, never()).toNewVan((VanAddDto) null);
-        verify(vanRepository, never()).save((Van) null);
-        verify(vanMapper, never()).toVehicleMotorizedDto((Van) null);
+    public void testCreateFromDraftWithNullIdThrows() {
+        assertThrows(BadRequestException.class, () -> vanService.createFromDraft(null));
+        verifyNoInteractions(draftRepository, vanRepository, vanMapper, fileService);
+    }
+
+    @Test
+    public void testCreateFromDraftWhenNotFoundThrows() {
+        UUID draftId = UUID.randomUUID();
+        when(draftRepository.find(draftId)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> vanService.createFromDraft(draftId));
+        verifyNoInteractions(vanRepository, vanMapper, fileService);
+    }
+
+    @Test
+    public void testCreateFromDraftWhenFinalizedThrows() {
+        DraftVan draft = validDraft();
+        draft.setDraftStatus(DraftStatus.FINALIZED);
+        when(draftRepository.find(draft.getId())).thenReturn(Optional.of(draft));
+
+        assertThrows(ConflictException.class, () -> vanService.createFromDraft(draft.getId()));
+        verifyNoInteractions(vanRepository, vanMapper, fileService);
+    }
+
+    @Test
+    public void testCreateFromDraftWhenIncompleteThrows() {
+        DraftVan draft = new DraftVan();
+        draft.setId(UUID.randomUUID());
+        draft.setDraftStatus(DraftStatus.IN_PROGRESS);
+        when(draftRepository.find(draft.getId())).thenReturn(Optional.of(draft));
+
+        BadRequestException exception = assertThrows(BadRequestException.class,
+                () -> vanService.createFromDraft(draft.getId()));
+
+        assertTrue(exception.getMessage().contains("Draft is incomplete"));
+        verifyNoInteractions(vanRepository, vanMapper, fileService);
+    }
+
+    private DraftVan validDraft() {
+        DraftVan draft = new DraftVan();
+        draft.setId(UUID.randomUUID());
+        draft.setDraftStatus(DraftStatus.IN_PROGRESS);
+        draft.setBrand("Mercedes");
+        draft.setOwnType(OwnershipType.OWNED);
+        draft.setOperationalStatus(OperationalStatus.ACTIVE);
+        draft.setVin("VIN");
+        draft.setLicensePlate("PLATE");
+
+        DraftImage image = new DraftImage();
+        image.setId(UUID.randomUUID());
+        image.setName("image.jpeg");
+        image.setPath(Path.of("src/test/resources/fixtures/Maz341_1.jpeg").toAbsolutePath().toUri());
+        image.setDraft(draft);
+        draft.setImages(List.of(image));
+        return draft;
     }
 
     @Test
@@ -99,7 +163,7 @@ public class VanServiceTest {
 
     @Test
     public void testUpdateWhenThrowsException() {
-        assertThrows(BadRequestException.class, () -> vanService.update((UUID) null, (Van) null));
+        assertThrows(BadRequestException.class, () -> vanService.update((UUID) null, (VanUpdateDto) null));
         verify(vanMapper, never()).updateVan(null, (Van) null);
         verify(vanRepository, never()).save((Van) null);
         verify(vanMapper, never()).toVehicleMotorizedDto((Van) null);
