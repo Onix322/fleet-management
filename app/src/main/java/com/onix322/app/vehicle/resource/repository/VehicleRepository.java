@@ -7,8 +7,12 @@ import com.onix322.http.exception.client.NotFoundException;
 import com.onix322.persistence.repository.BaseRepository;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -17,6 +21,16 @@ public class VehicleRepository<T extends VehicleAbstract> extends BaseRepository
     @Inject
     public VehicleRepository(Class<T> type) {
         super(type);
+    }
+
+    public Optional<T> findByVin(String vin) {
+        return orm.executeWithResult(em -> {
+            CriteriaBuilder builder = em.getCriteriaBuilder();
+            CriteriaQuery<T> query = builder.createQuery(getType());
+            Root<T> root = query.from(getType());
+            query.select(root).where(builder.equal(root.get("vin"), vin));
+            return em.createQuery(query).getResultStream().findFirst();
+        });
     }
 
     public <D extends DraftAbstract> T createFromDraft(Class<D> draftType, UUID id, Function<D, T> mapper) {
