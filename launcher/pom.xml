@@ -35,7 +35,11 @@
         </dependency>
         <dependency>
             <groupId>com.onix322</groupId>
-            <artifactId>http-exceptions</artifactId>
+            <artifactId>http-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.onix322</groupId>
+            <artifactId>security</artifactId>
         </dependency>
     </dependencies>
 

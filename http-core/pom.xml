@@ -10,10 +10,10 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>http-exceptions</artifactId>
+    <artifactId>http-core</artifactId>
     <packaging>jar</packaging>
-    <name>http-exceptions</name>
-    <description>HTTP/WebDAV error exceptions and their JAX-RS ExceptionMapper.</description>
+    <name>http-core</name>
+    <description>HTTP primitives, HTTP/WebDAV exceptions and their JAX-RS ExceptionMapper.</description>
 
     <dependencies>
         <dependency>
