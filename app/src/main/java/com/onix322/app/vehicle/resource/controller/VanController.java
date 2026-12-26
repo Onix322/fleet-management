@@ -40,6 +40,13 @@ public class VanController {
     }
 
     @GET
+    @Path("/vin/{vin}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getVanPageByVin(@PathParam("vin") String vin) {
+        return Response.ok(vanService.getVanPageByVin(vin)).build();
+    }
+
+    @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getVanPage(@PathParam("id") UUID id) {

@@ -83,6 +83,15 @@ public class VanService extends VehicleService<Van> {
         return vanMapper.toVanPageDto(van);
     }
 
+    public VanPageDto getVanPageByVin(String vin) {
+        if (vin == null || vin.isBlank()) {
+            throw new BadRequestException("VIN is required");
+        }
+        Van van = repository.findByVin(vin.trim())
+                .orElseThrow(() -> new NotFoundException("Vehicle not found"));
+        return vanMapper.toVanPageDto(van);
+    }
+
     private void validateDraft(DraftVan draft) {
         List<String> missing = new ArrayList<>();
         if (draft.getBrand() == null || draft.getBrand().isBlank()) {

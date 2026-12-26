@@ -187,4 +187,36 @@ public class VanServiceTest {
         verify(vanRepository).findAll();
         verify(vanMapper, atLeastOnce()).toVanSummaryDto(givenVan);
     }
+
+    @Test
+    public void testGetVanPageByVinSuccess() {
+        // GIVEN
+        Van van = new Van();
+        VanPageDto expected = new VanPageDto();
+
+        when(vanRepository.findByVin("VIN123")).thenReturn(Optional.of(van));
+        when(vanMapper.toVanPageDto(van)).thenReturn(expected);
+
+        // WHEN
+        VanPageDto result = vanService.getVanPageByVin("VIN123");
+
+        // THEN
+        assertEquals(expected, result);
+        verify(vanRepository).findByVin("VIN123");
+        verify(vanMapper).toVanPageDto(van);
+    }
+
+    @Test
+    public void testGetVanPageByVinWithBlankThrows() {
+        assertThrows(BadRequestException.class, () -> vanService.getVanPageByVin(" "));
+        verifyNoInteractions(vanRepository, vanMapper);
+    }
+
+    @Test
+    public void testGetVanPageByVinNotFoundThrows() {
+        when(vanRepository.findByVin("MISSING")).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> vanService.getVanPageByVin("MISSING"));
+        verifyNoInteractions(vanMapper);
+    }
 }
