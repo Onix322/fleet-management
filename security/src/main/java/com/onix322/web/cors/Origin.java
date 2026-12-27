@@ -16,6 +16,7 @@ public class Origin {
     private final Set<HttpMethod> methods;
 
     private final Set<String> allowedHeaders;
+    private final Set<String> exposedHeaders;
     private final Map<String, String> responseHeaders;
     @Getter
     private final String path;
@@ -24,6 +25,7 @@ public class Origin {
         this.methods = new HashSet<>();
         this.path = path;
         this.allowedHeaders = new LinkedHashSet<>();
+        this.exposedHeaders = new LinkedHashSet<>();
         this.responseHeaders = new LinkedHashMap<>();
     }
 
@@ -70,6 +72,15 @@ public class Origin {
         return Set.copyOf(allowedHeaders);
     }
 
+    public Origin exposeHeader(String header) {
+        exposedHeaders.add(header);
+        return this;
+    }
+
+    public Set<String> getExposedHeaders() {
+        return Set.copyOf(exposedHeaders);
+    }
+
     public Set<String> getMethods() {
         return methods.stream()
                 .sorted()
@@ -83,6 +94,7 @@ public class Origin {
                 "path='" + path + '\'' +
                 ", methods=" + methods +
                 ", allowedHeaders=" + allowedHeaders +
+                ", exposedHeaders=" + exposedHeaders +
                 ", responseHeaders=" + responseHeaders +
                 '}';
     }

@@ -64,6 +64,9 @@ public class CorsSecurity implements Filter {
 
         this.applyOriginHeaders(response, origin);
         response.setHeader("Access-Control-Allow-Origin", origin.getPath());
+        if (!origin.getExposedHeaders().isEmpty()) {
+            response.setHeader("Access-Control-Expose-Headers", String.join(",", origin.getExposedHeaders()));
+        }
         chain.doFilter(request, response);
     }
 
