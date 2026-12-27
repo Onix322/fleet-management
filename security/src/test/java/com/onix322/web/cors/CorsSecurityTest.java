@@ -2,10 +2,8 @@ package com.onix322.web.cors;
 
 import com.onix322.http.HttpMethod;
 import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -56,7 +54,8 @@ class CorsSecurityTest {
         when(request.getHeader("Origin")).thenReturn(path.toString());
         when(request.getMethod()).thenReturn("POST");
         //then
-        Assertions.assertThrows(ServletException.class, () -> corsSecurity.doFilter(request, response, filterChain));
+        corsSecurity.doFilter(request, response, filterChain);
+        verify(response).sendError(HttpServletResponse.SC_FORBIDDEN, "CORS Method forbidden");
         verify(filterChain, never()).doFilter(request, response);
     }
 

@@ -12,6 +12,8 @@ public class WebConfigModule extends AbstractModule {
 
     @Inject
     public void corsConfig(CorsRegistry registry) {
-        registry.allowMapping("https://localhost:4200").allowAll();
+        registry.allowMapping("https://localhost:4200")
+                .allowAllMethods()
+                .allowHeader("Content-type");
     }
 }

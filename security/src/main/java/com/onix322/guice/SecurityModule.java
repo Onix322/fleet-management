@@ -15,17 +15,7 @@ public class SecurityModule extends AbstractModule {
                 .addBinding()
                 .to(CorsSecurity.class)
                 .asEagerSingleton();
-    }
 
-    @Provides
-    @Singleton
-    public CorsRegistry provideCorsRegistry() {
-        return new CorsRegistry();
-    }
-
-    @Provides
-    @Singleton
-    public CorsSecurity provideCorsSecurity(CorsRegistry registry) {
-        return new CorsSecurity(registry);
+        bind(CorsRegistry.class).toInstance(new CorsRegistry());
     }
 }
