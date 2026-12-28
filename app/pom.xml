@@ -15,6 +15,10 @@
     <dependencies>
         <dependency>
             <groupId>com.onix322</groupId>
+            <artifactId>security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.onix322</groupId>
             <artifactId>persistence</artifactId>
         </dependency>
         <dependency>
@@ -31,7 +35,7 @@
         </dependency>
         <dependency>
             <groupId>com.onix322</groupId>
-            <artifactId>http-exceptions</artifactId>
+            <artifactId>http-core</artifactId>
         </dependency>
         <dependency>
             <groupId>com.onix322</groupId>

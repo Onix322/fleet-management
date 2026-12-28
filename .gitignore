@@ -49,3 +49,6 @@ storage/
 ### Personal notes ###
 docs/NOTES.md
 
+### Local tooling ###
+.awb/
+

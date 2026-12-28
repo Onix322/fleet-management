@@ -10,7 +10,7 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>http-exceptions</module>
+        <module>http-core</module>
         <module>config</module>
         <module>persistence</module>
         <module>server</module>
@@ -19,6 +19,7 @@
         <module>app</module>
         <module>initializer</module>
         <module>exif-extractor</module>
+        <module>security</module>
     </modules>
 
     <properties>
@@ -42,6 +43,7 @@
         <junit.version>5.11.3</junit.version>
         <mockito.version>5.20.0</mockito.version>
         <jersey.version>3.1.9</jersey.version>
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
     </properties>
 
     <dependencyManagement>
@@ -49,7 +51,7 @@
             <!-- Internal Project Modules -->
             <dependency>
                 <groupId>com.onix322</groupId>
-                <artifactId>http-exceptions</artifactId>
+                <artifactId>http-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -92,6 +94,11 @@
                 <artifactId>exif-extractor</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.onix322</groupId>
+                <artifactId>security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- Database & ORM (PostgreSQL + Hibernate + JPA) -->
             <dependency>
@@ -108,6 +115,11 @@
                 <groupId>jakarta.ws.rs</groupId>
                 <artifactId>jakarta.ws.rs-api</artifactId>
                 <version>${jakarta.ws.rs.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>${jakarta.servlet.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.postgresql</groupId>
@@ -232,6 +244,7 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- TESTING -->
         <!-- JUnit 5 (Testing) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
