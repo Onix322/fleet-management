@@ -5,6 +5,7 @@ import jakarta.inject.Singleton;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 import jakarta.ws.rs.HttpMethod;
 
 import java.io.IOException;
@@ -35,6 +36,13 @@ public class CorsSecurity implements Filter {
         // But all other CORS requests must go here
         Optional<Origin> registryOrigin = registry.getOrigin(originHeader);
 
+        //CRITICAL
+        // BUG
+        // Vary header is required for CORS to work properly
+        // behind a CDN proxy, this header is required to ensure that
+        // the correct CORS headers are sent
+        // to the right client
+        // now it can be modified easily by another filter down the chain
         httpResp.setHeader("Vary", "Origin");
 
         // if origin is not allowed by user,
@@ -47,16 +55,21 @@ public class CorsSecurity implements Filter {
         this.handleComplexCORS(httpReq, httpResp, chain, registryOrigin.get());
     }
 
+    // meant for simple CORS requests (like GET or those with null Origin header)
+    // no check or stuff, if there is no Origin header continue
+    // e.g. Postman, Curl, Bruno
     private void handleSimpleCORS(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws IOException, ServletException {
         chain.doFilter(request, response);
     }
 
+    // meant for complex CORS requests (like POST or those with Origin header)
     private void handleComplexCORS(HttpServletRequest request, HttpServletResponse response, FilterChain chain, Origin origin) throws IOException, ServletException {
         if (HttpMethod.OPTIONS.equals(request.getMethod())) {
             this.preflight(request, response, origin);
             return;
         }
 
+        // this is the actual request method NOT preflight requested method
         if (!origin.isAllowed(request.getMethod())) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "CORS Method forbidden");
             return;
@@ -70,6 +83,10 @@ public class CorsSecurity implements Filter {
         chain.doFilter(request, response);
     }
 
+    // part of a complex CORS request
+    // is sent by the browser to check if the actual request is allowed
+    // like methods (OPTIONS, HEAD, etc.) or headers
+    // or if the origin is allowed to make the request
     private void preflight(HttpServletRequest request, HttpServletResponse response, Origin registryOrigin) throws IOException {
         String requestedMethod = request.getHeader("Access-Control-Request-Method");
         if (requestedMethod != null && !registryOrigin.isAllowed(requestedMethod)) {
